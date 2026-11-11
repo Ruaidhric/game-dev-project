@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bgnbup5uvn3wb"
-path="res://.godot/imported/LittleGuyPlaceholder.png-08dfdd8d48c0d25f98851f0ea3b408ee.ctex"
+uid="uid://bkf4tgxeuw7gg"
+path="res://.godot/imported/WallVerticalPlaceholder.png-1b9befc70710880f7a97e6989d4d518b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://LittleGuyPlaceholder.png"
-dest_files=["res://.godot/imported/LittleGuyPlaceholder.png-08dfdd8d48c0d25f98851f0ea3b408ee.ctex"]
+source_file="res://placeholder assets/WallVerticalPlaceholder.png"
+dest_files=["res://.godot/imported/WallVerticalPlaceholder.png-1b9befc70710880f7a97e6989d4d518b.ctex"]
 
 [params]
 

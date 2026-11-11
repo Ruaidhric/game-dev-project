@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://d1ij4v2byoyp2"]
+
+[ext_resource type="PackedScene" uid="uid://bv5fpukdrmrda" path="res://player/Player.tscn" id="1_3mqji"]
+
+[node name="Main" type="Node2D" unique_id=747198585]
+
+[node name="LittleDude" parent="." unique_id=1626594058 instance=ExtResource("1_3mqji")]
