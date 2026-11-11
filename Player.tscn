@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bv5fpukdrmrda"]
+
+[ext_resource type="Texture2D" uid="uid://bgnbup5uvn3wb" path="res://LittleGuyPlaceholder.png" id="1_xhfnw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gj1hn"]
+size = Vector2(150, 152)
+
+[node name="LittleDude" type="CharacterBody2D" unique_id=1626594058]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=148168427]
+texture = ExtResource("1_xhfnw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=328392309]
+shape = SubResource("RectangleShape2D_gj1hn")
