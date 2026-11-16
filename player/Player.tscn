@@ -4,8 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://bgnbup5uvn3wb" path="res://placeholder assets/LittleGuyPlaceholder.png" id="2_3c3w1"]
 [ext_resource type="Script" uid="uid://bwsmptykqsd4w" path="res://player/marker_2d.gd" id="2_wnvi2"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_gj1hn"]
-size = Vector2(150, 150)
+[sub_resource type="CircleShape2D" id="CircleShape2D_wnvi2"]
+radius = 28.0
 
 [node name="LittleDude" type="CharacterBody2D" unique_id=1626594058]
 script = ExtResource("1_3c3w1")
@@ -14,10 +14,11 @@ script = ExtResource("1_3c3w1")
 script = ExtResource("2_wnvi2")
 
 [node name="Sprite2D" type="Sprite2D" parent="Marker2D" unique_id=148168427]
+position = Vector2(3, 0)
 rotation = 1.5707964
 texture = ExtResource("2_3c3w1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=328392309]
-shape = SubResource("RectangleShape2D_gj1hn")
+shape = SubResource("CircleShape2D_wnvi2")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=687145792]
