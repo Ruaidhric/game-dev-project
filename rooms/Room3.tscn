@@ -52,23 +52,23 @@ position = Vector2(-500, 375)
 position = Vector2(500, 0)
 shape = SubResource("RectangleShape2D_de03b")
 
-[node name="Door" parent="." unique_id=794493914 instance=ExtResource("3_662vq")]
+[node name="BottomDoor" parent="." unique_id=794493914 instance=ExtResource("3_662vq")]
 position = Vector2(0, -126)
 target_room = "uid://d1ij4v2byoyp2"
 enter_direction = "top"
 
-[node name="Door2" parent="." unique_id=654329592 instance=ExtResource("3_662vq")]
+[node name="TopDoor" parent="." unique_id=654329592 instance=ExtResource("3_662vq")]
 position = Vector2(0, -1024)
 target_room = "uid://d1ij4v2byoyp2"
 enter_direction = "bottom"
 
-[node name="Door3" parent="." unique_id=78212669 instance=ExtResource("3_662vq")]
+[node name="RightDoor" parent="." unique_id=78212669 instance=ExtResource("3_662vq")]
 position = Vector2(1024, 0)
 rotation = 1.5707964
 target_room = "uid://d1ij4v2byoyp2"
 enter_direction = "left"
 
-[node name="Door4" parent="." unique_id=1996173820 instance=ExtResource("3_662vq")]
+[node name="LeftDoor" parent="." unique_id=1996173820 instance=ExtResource("3_662vq")]
 position = Vector2(126, 0)
 rotation = 1.5707964
 target_room = "uid://d1ij4v2byoyp2"
