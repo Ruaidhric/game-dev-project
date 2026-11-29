@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d1ij4v2byoyp2"]
 
-[ext_resource type="PackedScene" uid="uid://bv5fpukdrmrda" path="res://player/Player.tscn" id="1_ejjkh"]
+[ext_resource type="PackedScene" uid="uid://bv5fpukdrmrda" path="res://player/Player.tscn" id="1_6l050"]
+[ext_resource type="PackedScene" uid="uid://b353kkiby00kp" path="res://rooms/components/door.tscn" id="2_0c1j5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gj1hn"]
 size = Vector2(0, 1000)
@@ -11,42 +12,43 @@ size = Vector2(1000, 0)
 [node name="Main" type="Node2D" unique_id=747198585]
 
 [node name="Floor" type="ColorRect" parent="." unique_id=2008325938]
-offset_left = -500.0
-offset_top = -500.0
-offset_right = 500.0
-offset_bottom = 500.0
+offset_left = -375.0
+offset_top = -375.0
+offset_right = 375.0
+offset_bottom = 375.0
 color = Color(0.94665974, 0.00049439905, 0.9010193, 1)
 
-[node name="LittleDude" parent="." unique_id=1626594058 instance=ExtResource("1_ejjkh")]
+[node name="LittleDude" parent="." unique_id=1626594058 instance=ExtResource("1_6l050")]
 
 [node name="Walls" type="Node2D" parent="." unique_id=696574696]
 
 [node name="LeftWall" type="StaticBody2D" parent="Walls" unique_id=21541015]
-position = Vector2(-500, 500)
+position = Vector2(-375, 500)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/LeftWall" unique_id=901355319]
 position = Vector2(0, -500)
 shape = SubResource("RectangleShape2D_gj1hn")
 
 [node name="RightWall" type="StaticBody2D" parent="Walls" unique_id=1143562888]
-position = Vector2(500, 500)
+position = Vector2(375, 500)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RightWall" unique_id=1161073900]
 position = Vector2(0, -500)
 shape = SubResource("RectangleShape2D_gj1hn")
 
 [node name="TopWall" type="StaticBody2D" parent="Walls" unique_id=376161577]
-position = Vector2(-500, -500)
+position = Vector2(-500, -375)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/TopWall" unique_id=1914548247]
 position = Vector2(500, 0)
 shape = SubResource("RectangleShape2D_de03b")
 
 [node name="BottomWall" type="StaticBody2D" parent="Walls" unique_id=1933139577]
-position = Vector2(-500, 500)
+position = Vector2(-500, 375)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWall" unique_id=1282030833]
 position = Vector2(500, 0)
 shape = SubResource("RectangleShape2D_de03b")
 
-[node name="Door" type="Area2D" parent="." unique_id=1109055334]
+[node name="Door" parent="." unique_id=794493914 instance=ExtResource("2_0c1j5")]
+position = Vector2(0, -126)
