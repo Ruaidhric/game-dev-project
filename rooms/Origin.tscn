@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d1ij4v2byoyp2"]
 
-[ext_resource type="Script" uid="uid://c66htyrd5krf2" path="res://rooms/origin_room_spawn.gd" id="1_0c1j5"]
+[ext_resource type="Script" uid="uid://c66htyrd5krf2" path="res://rooms/origin_room_entry.gd" id="1_0c1j5"]
 [ext_resource type="PackedScene" uid="uid://bv5fpukdrmrda" path="res://player/Player.tscn" id="1_6l050"]
 [ext_resource type="PackedScene" uid="uid://b353kkiby00kp" path="res://rooms/components/door.tscn" id="2_0c1j5"]
 
@@ -56,6 +56,7 @@ shape = SubResource("RectangleShape2D_de03b")
 position = Vector2(0, -126)
 target_room = "uid://bvq2qimfaix5o"
 enter_direction = "top"
+correct_door = true
 
 [node name="entry_point" type="Marker2D" parent="." unique_id=367169518]
 position = Vector2(0, 275)
