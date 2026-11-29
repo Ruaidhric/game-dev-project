@@ -94,3 +94,10 @@ offset_bottom = 23.0
 theme_override_font_sizes/font_size = 120
 text = "1
 "
+
+[node name="direction_label" type="Label" parent="." unique_id=1142563392]
+offset_left = -275.0
+offset_top = -177.0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 120

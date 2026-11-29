@@ -15,6 +15,9 @@ func _ready() -> void:
 	# Determine the correct door
 	var correct_direction = NavigationManager.get_current_door()
 	
+	# Temporary, remove later - update label to show which direction is correct
+	$direction_label.text = correct_direction
+	
 	# Update the correct door to have correct door marked as true
 	if correct_direction == "top":
 		$TopDoor.correct_door = true
@@ -24,5 +27,3 @@ func _ready() -> void:
 		$LeftDoor.correct_door = true
 	elif correct_direction == "right":
 		$RightDoor.correct_door = true
-	
-	print("Current direction: ", correct_direction)

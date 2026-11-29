@@ -56,7 +56,6 @@ shape = SubResource("RectangleShape2D_de03b")
 position = Vector2(0, -126)
 target_room = "uid://d1ij4v2byoyp2"
 enter_direction = "top"
-correct_door = true
 
 [node name="entry_point" type="Marker2D" parent="." unique_id=367169518]
 position = Vector2(0, 275)
