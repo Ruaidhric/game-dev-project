@@ -59,3 +59,9 @@ enter_direction = "top"
 
 [node name="entry_point" type="Marker2D" parent="." unique_id=367169518]
 position = Vector2(0, 275)
+
+[node name="Label" type="Label" parent="." unique_id=1962454207]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 120
+text = "0"

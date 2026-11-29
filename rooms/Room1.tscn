@@ -87,3 +87,10 @@ rotation = 1.5707964
 
 [node name="entry_top" type="Marker2D" parent="." unique_id=1277985232]
 position = Vector2(0, -275)
+
+[node name="Label" type="Label" parent="." unique_id=1111115537]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 120
+text = "1
+"
