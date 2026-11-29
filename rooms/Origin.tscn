@@ -52,3 +52,4 @@ shape = SubResource("RectangleShape2D_de03b")
 
 [node name="Door" parent="." unique_id=794493914 instance=ExtResource("2_0c1j5")]
 position = Vector2(0, -126)
+target_room = "uid://bvq2qimfaix5o"
