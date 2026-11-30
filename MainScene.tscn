@@ -28,6 +28,7 @@ offset_left = -500.0
 offset_top = -500.0
 offset_right = 500.0
 offset_bottom = 500.0
+mouse_filter = 2
 color = Color(0.94665974, 0.00049439905, 0.9010193, 1)
 
 [node name="LittleDude" parent="." unique_id=1626594058 instance=ExtResource("1_3mqji")]
@@ -68,3 +69,5 @@ position = Vector2(-500, 500)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWall" unique_id=1282030833]
 position = Vector2(500, 0)
 shape = SubResource("RectangleShape2D_de03b")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1500078747]
