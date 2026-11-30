@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://bv5fpukdrmrda"]
 
-[ext_resource type="Script" uid="uid://bcenjohgqevcy" path="res://player/PlayerMovement.gd" id="1_3c3w1"]
 [ext_resource type="Texture2D" uid="uid://bgnbup5uvn3wb" path="res://placeholder assets/LittleGuyPlaceholder.png" id="2_3c3w1"]
 [ext_resource type="Script" uid="uid://bwsmptykqsd4w" path="res://player/marker_2d.gd" id="2_wnvi2"]
 
@@ -8,7 +7,6 @@
 radius = 28.0
 
 [node name="LittleDude" type="CharacterBody2D" unique_id=1626594058]
-script = ExtResource("1_3c3w1")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1102242439]
 script = ExtResource("2_wnvi2")

@@ -13,3 +13,11 @@ func _physics_process(_delta: float) -> void:
 	
 	# Execute movement. Player will move when requested, barring collisions
 	move_and_slide()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_accept"):
+		print("shoot")
+	else :
+		return
+		
+		get_viewport().set_input_as_handled()
