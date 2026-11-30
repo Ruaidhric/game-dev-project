@@ -16,7 +16,7 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_accept"):
+	if event.is_action_pressed("attack"):
 		var inst: Bullet = bullet.instantiate()
 		var direction: Vector2 = global_position.direction_to(get_global_mouse_position())
 		get_tree().current_scene.add_child(inst)
