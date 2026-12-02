@@ -2,6 +2,19 @@
 
 [ext_resource type="PackedScene" uid="uid://bv5fpukdrmrda" path="res://player/Player.tscn" id="1_3mqji"]
 
+[sub_resource type="GDScript" id="GDScript_1xwtd"]
+script/source = "extends CharacterBody2D
+
+const speed: int = 1000
+
+func _physics_process(_delta: float) -> void:
+	var direction := Input.get_vector(\"ui_left\", \"ui_right\", \"ui_up\", \"ui_down\")
+	velocity = direction * speed
+	
+	# Execute movement. Player will move when requested, barring collisions
+	move_and_slide()
+"
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gj1hn"]
 size = Vector2(0, 1000)
 
@@ -15,9 +28,17 @@ offset_left = -500.0
 offset_top = -500.0
 offset_right = 500.0
 offset_bottom = 500.0
+mouse_filter = 2
 color = Color(0.94665974, 0.00049439905, 0.9010193, 1)
 
 [node name="LittleDude" parent="." unique_id=1626594058 instance=ExtResource("1_3mqji")]
+
+[node name="Bullets" type="CharacterBody2D" parent="." unique_id=926278970]
+script = SubResource("GDScript_1xwtd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullets" unique_id=435735764]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Bullets" unique_id=268582246]
 
 [node name="Walls" type="Node2D" parent="." unique_id=696574696]
 
@@ -48,3 +69,5 @@ position = Vector2(-500, 500)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWall" unique_id=1282030833]
 position = Vector2(500, 0)
 shape = SubResource("RectangleShape2D_de03b")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1500078747]
