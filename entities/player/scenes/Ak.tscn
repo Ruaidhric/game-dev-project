@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b3kaxic23xwxc"]
+
+[ext_resource type="Texture2D" uid="uid://b21otdhg2row" path="res://entities/weapons/sprites/ak.png" id="1_ck7ie"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w78pg"]
+size = Vector2(63, 21)
+
+[node name="Kalashnikov" type="Node2D" unique_id=2138111138]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2145068484]
+rotation = 0.7853982
+scale = Vector2(0.075, 0.075)
+texture = ExtResource("1_ck7ie")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1332875649]
+position = Vector2(1.5, 5.5)
+shape = SubResource("RectangleShape2D_w78pg")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1153524468]

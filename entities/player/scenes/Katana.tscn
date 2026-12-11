@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://pp3v6bwhhffo"]
+
+[ext_resource type="Texture2D" uid="uid://dvadhs1arjtf0" path="res://entities/weapons/sprites/katana.png" id="1_fyfyv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_05cv7"]
+size = Vector2(44, 7)
+
+[node name="Katana" type="Node2D" unique_id=1951886455]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1728012917]
+position = Vector2(0, 3)
+rotation = 1.5707964
+texture = ExtResource("1_fyfyv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=516257715]
+shape = SubResource("RectangleShape2D_05cv7")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1705469255]
