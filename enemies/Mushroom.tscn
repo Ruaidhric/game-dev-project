@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://crwh5cv3v1s88"]
+
+[ext_resource type="Texture2D" uid="uid://c8lux06din0gm" path="res://sprites/mushroom_enemy_sheet.png" id="1_fwfyq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iync5"]
+atlas = ExtResource("1_fwfyq")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8cy52"]
+atlas = ExtResource("1_fwfyq")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h1l2l"]
+atlas = ExtResource("1_fwfyq")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_45a1a"]
+atlas = ExtResource("1_fwfyq")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_arvag"]
+atlas = ExtResource("1_fwfyq")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qrvx6"]
+atlas = ExtResource("1_fwfyq")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cewbp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iync5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8cy52")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h1l2l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_45a1a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_arvag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qrvx6")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cewbp"]
+
+[node name="Mushroom" type="CharacterBody2D" unique_id=30006365]
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1900628952]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Marker2D" unique_id=1391326630]
+sprite_frames = SubResource("SpriteFrames_cewbp")
+animation = &"idle"
+frame_progress = 0.4270423
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=151300294]
+shape = SubResource("CircleShape2D_cewbp")
