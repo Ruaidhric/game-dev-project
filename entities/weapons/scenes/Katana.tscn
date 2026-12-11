@@ -8,6 +8,8 @@
 size = Vector2(44, 7)
 
 [node name="Katana" type="Area2D" unique_id=1920969993]
+collision_layer = 16
+collision_mask = 3
 script = ExtResource("1_1idry")
 projectile_scene = ExtResource("2_8b2a8")
 

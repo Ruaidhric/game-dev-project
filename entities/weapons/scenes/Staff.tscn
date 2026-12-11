@@ -8,6 +8,8 @@
 size = Vector2(76.5, 25)
 
 [node name="Staff" type="Area2D" unique_id=779954188]
+collision_layer = 16
+collision_mask = 3
 script = ExtResource("1_d5hgr")
 projectile_scene = ExtResource("2_hfcym")
 

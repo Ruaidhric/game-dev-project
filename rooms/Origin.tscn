@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://b3kaxic23xwxc" path="res://entities/weapons/scenes/Ak.tscn" id="4_enhbr"]
 [ext_resource type="PackedScene" uid="uid://pp3v6bwhhffo" path="res://entities/weapons/scenes/Katana.tscn" id="5_dpssb"]
 [ext_resource type="PackedScene" uid="uid://i03blpqc7gnc" path="res://entities/weapons/scenes/Staff.tscn" id="6_4lo4k"]
+[ext_resource type="PackedScene" uid="uid://crwh5cv3v1s88" path="res://entities/enemies/mushroom/scripts/Mushroom.tscn" id="7_dpssb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gj1hn"]
 size = Vector2(0, 1000)
@@ -81,3 +82,6 @@ position = Vector2(-139, 146)
 
 [node name="Staff" parent="." unique_id=150141702 instance=ExtResource("6_4lo4k")]
 position = Vector2(110, -91)
+
+[node name="Mushroom" parent="." unique_id=30006365 instance=ExtResource("7_dpssb")]
+position = Vector2(258, -235)

@@ -8,6 +8,8 @@
 size = Vector2(63, 21)
 
 [node name="Ak" type="Area2D" unique_id=2016373584]
+collision_layer = 16
+collision_mask = 3
 script = ExtResource("1_udktf")
 projectile_scene = ExtResource("2_w8h24")
 
