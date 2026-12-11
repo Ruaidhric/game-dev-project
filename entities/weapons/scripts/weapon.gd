@@ -19,7 +19,7 @@ func _process(delta: float) -> void:
 	_cooldown = max(_cooldown - delta, 0.0)
 
 func is_empty() -> bool:
-	return ammo <= 0
+	return ammo != 1 and ammo <= 0 
 
 func fire(direction: Vector2) -> void:
 	if not held or is_empty() or _cooldown > 0.0:

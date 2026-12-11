@@ -13,13 +13,14 @@ func start(pos: Vector2, dir: Vector2) -> void:
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
-	get_tree().create_timer(lifetime).timeout.connect(queue_free)
+	if lifetime > 0.0:
+		get_tree().create_timer(lifetime).timeout.connect(queue_free)
 
 func _physics_process(delta: float) -> void:
 	global_position += direction * speed * delta
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player"):
+	if body.is_in_group("Player"):
 		return
 	if body is StaticBody2D or body is TileMapLayer:
 		queue_free()
