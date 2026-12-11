@@ -1,50 +1,20 @@
-[gd_scene format=3 uid="uid://bntl0txyebewe"]
+[gd_scene format=3 uid="uid://df1abthbjab8b"]
 
-[ext_resource type="Script" uid="uid://crb3i8urib2cc" path="res://entities/player/bullet.gd" id="1_2qgwa"]
-[ext_resource type="Texture2D" uid="uid://dylpq76urb4tc" path="res://entities/projectiles/sprites/rasengaan-Sheet.png" id="2_leoqw"]
+[sub_resource type="GDScript" id="GDScript_5ydcv"]
+script/source = "class_name Bullet extends CharacterBody2D
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_cewbp"]
-radius = 5.0
+const speed: int = 1000
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_j40gx"]
-atlas = ExtResource("2_leoqw")
-region = Rect2(0, 0, 48, 48)
+func _physics_process(_delta: float) -> void:
+	move_and_slide()
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_boyjm"]
-atlas = ExtResource("2_leoqw")
-region = Rect2(48, 0, 48, 48)
+func start(start_pos: Vector2, direction: Vector2) -> void:
+	global_position = start_pos
+	rotation = direction.angle()
+	velocity = direction * speed
+"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_42du2"]
-atlas = ExtResource("2_leoqw")
-region = Rect2(96, 0, 48, 48)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_cewbp"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_j40gx")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_boyjm")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_42du2")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
-[node name="Bullet" type="CharacterBody2D" unique_id=2113148395]
+[node name="Bullet2" type="CharacterBody2D" unique_id=2113148395]
 collision_layer = 2
 collision_mask = 2
-script = ExtResource("1_2qgwa")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=80898269]
-shape = SubResource("CircleShape2D_cewbp")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=800480104]
-rotation = 1.5707964
-sprite_frames = SubResource("SpriteFrames_cewbp")
-autoplay = "default"
-frame_progress = 0.72235703
+script = SubResource("GDScript_5ydcv")
