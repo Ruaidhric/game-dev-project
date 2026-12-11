@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @export var speed: float = 420.0
-const bullet: PackedScene = preload("res://player/bullet.tscn") 
+const bullet: PackedScene = preload("res://entities/player/Bullet.tscn") 
 @onready var anim: AnimatedSprite2D = $Marker2D/AnimatedSprite2D
 var melee := false
 

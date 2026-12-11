@@ -1,11 +1,27 @@
-extends Node
+class_name Projectile extends Area2D
 
+@export var speed: float = 1000.0
+@export var lifetime: float = 0
+@export var pierce: bool = false
 
-# Called when the node enters the scene tree for the first time.
+var direction := Vector2.RIGHT
+
+func start(pos: Vector2, dir: Vector2) -> void:
+	global_position = pos
+	direction = dir
+	rotation = dir.angle()
+
 func _ready() -> void:
-	pass # Replace with function body.
+	body_entered.connect(_on_body_entered)
+	get_tree().create_timer(lifetime).timeout.connect(queue_free)
 
+func _physics_process(delta: float) -> void:
+	global_position += direction * speed * delta
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		return
+	if body is StaticBody2D or body is TileMapLayer:
+		queue_free()
+	if not pierce:
+		queue_free()

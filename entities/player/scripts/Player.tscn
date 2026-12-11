@@ -251,7 +251,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_wnvi2"]
 radius = 12.0
 
-[node name="LittleDude" type="CharacterBody2D" unique_id=1626594058]
+[node name="LittleDude" type="CharacterBody2D" unique_id=1626594058 groups=["player"]]
 script = ExtResource("1_omsyn")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1102242439]
