@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://ebcg3fmwp41k"]
 
+[ext_resource type="Script" uid="uid://dpegjg0hs40xx" path="res://entities/projectiles/scripts/projectile.gd" id="1_bd066"]
 [ext_resource type="Texture2D" uid="uid://ck5sumnphpad7" path="res://entities/projectiles/sprites/bullet.png" id="1_d8tal"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cewbp"]
 height = 29.09091
 
-[node name="Bullet" type="Node2D" unique_id=1590046410]
+[node name="Bullet" type="Area2D" unique_id=1030491098]
 visibility_layer = 2
+script = ExtResource("1_bd066")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=218192333]
 rotation = 1.5707964

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://0hr2nihfvaen"]
 
 [ext_resource type="Texture2D" uid="uid://dylpq76urb4tc" path="res://entities/projectiles/sprites/rasengaan-Sheet.png" id="1_c20t6"]
+[ext_resource type="Script" uid="uid://dpegjg0hs40xx" path="res://entities/projectiles/scripts/projectile.gd" id="1_txvu6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_txvu6"]
 radius = 5.0
@@ -34,8 +35,9 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Rasengan" type="Node2D" unique_id=563798760]
+[node name="Rasengan" type="Area2D" unique_id=934244378]
 visibility_layer = 2
+script = ExtResource("1_txvu6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1375974716]
 shape = SubResource("CircleShape2D_txvu6")
