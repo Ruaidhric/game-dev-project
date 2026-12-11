@@ -53,6 +53,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cewbp"]
+radius = 19.0
 
 [node name="Mushroom" type="CharacterBody2D" unique_id=30006365]
 
@@ -61,7 +62,7 @@ animations = [{
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Marker2D" unique_id=1391326630]
 sprite_frames = SubResource("SpriteFrames_cewbp")
 animation = &"idle"
-frame_progress = 0.4270423
+frame_progress = 0.4691106
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=151300294]
 shape = SubResource("CircleShape2D_cewbp")
