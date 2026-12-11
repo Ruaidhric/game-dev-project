@@ -14,6 +14,10 @@ config/name="You Do Not Remember This Room"
 run/main_scene="uid://d1ij4v2byoyp2"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
+[autoload]
+
+NavigationManager="*uid://8i35rf1ow1gy"
+
 [display]
 
 window/stretch/mode="canvas_items"
