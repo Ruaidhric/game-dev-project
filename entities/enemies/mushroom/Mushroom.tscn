@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://crwh5cv3v1s88"]
+
+[ext_resource type="Texture2D" uid="uid://dm2gwt3ng0hm7" path="res://entities/enemies/mushroom/sprites/mushroom_enemy.png" id="1_0baed"]
+[ext_resource type="Script" uid="uid://nngmidn54qgs" path="res://entities/enemies/mushroom/mushroom.gd" id="1_cfovf"]
+[ext_resource type="PackedScene" uid="uid://0hr2nihfvaen" path="res://entities/projectiles/scenes/Rasengan.tscn" id="2_1qs7r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wf2lt"]
+atlas = ExtResource("1_0baed")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a3ry4"]
+atlas = ExtResource("1_0baed")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kfeew"]
+atlas = ExtResource("1_0baed")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dudh8"]
+atlas = ExtResource("1_0baed")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0dpwy"]
+atlas = ExtResource("1_0baed")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7rlv5"]
+atlas = ExtResource("1_0baed")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cewbp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wf2lt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a3ry4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kfeew")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dudh8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0dpwy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7rlv5")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cewbp"]
+radius = 19.0
+
+[node name="Mushroom" type="CharacterBody2D" unique_id=30006365]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_cfovf")
+projectile_scene = ExtResource("2_1qs7r")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1900628952]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Marker2D" unique_id=1391326630]
+sprite_frames = SubResource("SpriteFrames_cewbp")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.6701601
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=151300294]
+shape = SubResource("CircleShape2D_cewbp")
