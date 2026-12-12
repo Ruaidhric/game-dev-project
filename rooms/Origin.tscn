@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c66htyrd5krf2" path="res://rooms/origin_room_entry.gd" id="1_0c1j5"]
 [ext_resource type="PackedScene" uid="uid://bv5fpukdrmrda" path="res://entities/player/scenes/Player.tscn" id="1_6l050"]
 [ext_resource type="PackedScene" uid="uid://b353kkiby00kp" path="res://rooms/components/door.tscn" id="2_0c1j5"]
-[ext_resource type="PackedScene" uid="uid://b3kaxic23xwxc" path="res://entities/weapons/scenes/Ak.tscn" id="4_enhbr"]
+[ext_resource type="PackedScene" uid="uid://b3kaxic23xwxc" path="res://entities/weapons/scenes/Uzi.tscn" id="4_enhbr"]
 [ext_resource type="PackedScene" uid="uid://pp3v6bwhhffo" path="res://entities/weapons/scenes/Katana.tscn" id="5_dpssb"]
 [ext_resource type="PackedScene" uid="uid://i03blpqc7gnc" path="res://entities/weapons/scenes/Staff.tscn" id="6_4lo4k"]
 [ext_resource type="PackedScene" uid="uid://crwh5cv3v1s88" path="res://entities/enemies/mushroom/scripts/Mushroom.tscn" id="7_dpssb"]
