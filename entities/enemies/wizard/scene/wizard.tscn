@@ -29,6 +29,8 @@ animations = [{
 radius = 19.0
 
 [node name="Wizard" type="CharacterBody2D" unique_id=394074613]
+collision_layer = 4
+collision_mask = 3
 script = ExtResource("1_tu6i3")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=979792510]
