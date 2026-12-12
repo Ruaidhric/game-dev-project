@@ -1,51 +1,51 @@
 [gd_scene format=3 uid="uid://crwh5cv3v1s88"]
 
-[ext_resource type="Texture2D" uid="uid://c8lux06din0gm" path="res://entities/enemies/mushroom/sprites/mushroom_enemy_sheet.png" id="1_hnsy0"]
+[ext_resource type="Texture2D" uid="uid://dm2gwt3ng0hm7" path="res://entities/enemies/mushroom/sprites/mushroom_enemy.png" id="1_0baed"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_iync5"]
-atlas = ExtResource("1_hnsy0")
+[sub_resource type="AtlasTexture" id="AtlasTexture_wf2lt"]
+atlas = ExtResource("1_0baed")
 region = Rect2(0, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_8cy52"]
-atlas = ExtResource("1_hnsy0")
+[sub_resource type="AtlasTexture" id="AtlasTexture_a3ry4"]
+atlas = ExtResource("1_0baed")
 region = Rect2(48, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_h1l2l"]
-atlas = ExtResource("1_hnsy0")
+[sub_resource type="AtlasTexture" id="AtlasTexture_kfeew"]
+atlas = ExtResource("1_0baed")
 region = Rect2(96, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_45a1a"]
-atlas = ExtResource("1_hnsy0")
+[sub_resource type="AtlasTexture" id="AtlasTexture_dudh8"]
+atlas = ExtResource("1_0baed")
 region = Rect2(144, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_arvag"]
-atlas = ExtResource("1_hnsy0")
+[sub_resource type="AtlasTexture" id="AtlasTexture_0dpwy"]
+atlas = ExtResource("1_0baed")
 region = Rect2(192, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qrvx6"]
-atlas = ExtResource("1_hnsy0")
+[sub_resource type="AtlasTexture" id="AtlasTexture_7rlv5"]
+atlas = ExtResource("1_0baed")
 region = Rect2(240, 0, 48, 48)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_cewbp"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_iync5")
+"texture": SubResource("AtlasTexture_wf2lt")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_8cy52")
+"texture": SubResource("AtlasTexture_a3ry4")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_h1l2l")
+"texture": SubResource("AtlasTexture_kfeew")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_45a1a")
+"texture": SubResource("AtlasTexture_dudh8")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_arvag")
+"texture": SubResource("AtlasTexture_0dpwy")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_qrvx6")
+"texture": SubResource("AtlasTexture_7rlv5")
 }],
 "loop": 1,
 "name": &"idle",
@@ -65,7 +65,7 @@ collision_mask = 3
 sprite_frames = SubResource("SpriteFrames_cewbp")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.4691106
+frame_progress = 0.6701601
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=151300294]
 shape = SubResource("CircleShape2D_cewbp")
