@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://crwh5cv3v1s88"]
 
 [ext_resource type="Texture2D" uid="uid://dm2gwt3ng0hm7" path="res://entities/enemies/mushroom/sprites/mushroom_enemy.png" id="1_0baed"]
+[ext_resource type="Script" uid="uid://dqlmkag6cvvit" path="res://entities/enemies/scripts/enemies.gd" id="1_wf2lt"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wf2lt"]
 atlas = ExtResource("1_0baed")
@@ -58,6 +59,7 @@ radius = 19.0
 [node name="Mushroom" type="CharacterBody2D" unique_id=30006365]
 collision_layer = 4
 collision_mask = 3
+script = ExtResource("1_wf2lt")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1900628952]
 

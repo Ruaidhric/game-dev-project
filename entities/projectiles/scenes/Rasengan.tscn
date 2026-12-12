@@ -48,4 +48,4 @@ shape = SubResource("CircleShape2D_txvu6")
 rotation = 1.5707964
 sprite_frames = SubResource("SpriteFrames_bxeto")
 autoplay = "default"
-frame_progress = 0.638932
+frame_progress = 0.6389320000000001

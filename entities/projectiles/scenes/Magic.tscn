@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cfu2keu6nqbrf"]
+
+[ext_resource type="Script" uid="uid://dpegjg0hs40xx" path="res://entities/projectiles/scripts/projectile.gd" id="1_kkk6g"]
+[ext_resource type="Texture2D" uid="uid://d3hct6s342xm2" path="res://entities/projectiles/sprites/magic.png" id="2_kkk6g"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_txvu6"]
+radius = 5.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7tf3s"]
+atlas = ExtResource("2_kkk6g")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t50ao"]
+atlas = ExtResource("2_kkk6g")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3ady"]
+atlas = ExtResource("2_kkk6g")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bxeto"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7tf3s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t50ao")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3ady")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Magic" type="Area2D" unique_id=934244378]
+visibility_layer = 2
+collision_layer = 8
+collision_mask = 5
+script = ExtResource("1_kkk6g")
+speed = 800.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1375974716]
+shape = SubResource("CircleShape2D_txvu6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=44144440]
+rotation = 1.5707964
+sprite_frames = SubResource("SpriteFrames_bxeto")
+autoplay = "default"
