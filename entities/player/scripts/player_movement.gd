@@ -8,7 +8,12 @@ var weapon: Weapon = null
 var nearby_weapons: Array[Weapon] = []
 @onready var hand: Marker2D = $Marker2D
 
+var shield := true
+var dead := false
+var _iframes := 0.0
+
 func _physics_process(_delta: float) -> void:
+	_iframes = max(_iframes - _delta, 0.0)
 	# Execute movement. Player will move when requested, barring collisions
 	var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	velocity = direction * speed
@@ -34,6 +39,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 func _ready() -> void:
 	anim.animation_finished.connect(_on_animation_finished)
+	modulate = Color(0.7, 0.85, 1.0)
 
 func _on_animation_finished() -> void:
 	if anim.animation == &"melee":
@@ -42,14 +48,13 @@ func _on_animation_finished() -> void:
 func pick_up() -> void:
 	if nearby_weapons.is_empty():
 		return
-	# Of the weapons in reach, take the one closest to the mouse
 	var mouse := get_global_mouse_position()
 	var best: Weapon = nearby_weapons[0]
 	for w in nearby_weapons:
 		if mouse.distance_to(w.global_position) < mouse.distance_to(best.global_position):
 			best = w
 	if weapon:
-		throw_weapon()   # swap: toss the current one
+		throw_weapon()
 	nearby_weapons.erase(best)
 	weapon = best
 	weapon.equip(hand)
@@ -73,3 +78,18 @@ func play_move_anim() -> void:
 			anim_to_play = stand_anim
 
 	anim.play(anim_to_play)
+
+func hit() -> void:
+	if dead or _iframes > 0.0:
+		return
+	if shield:
+		shield = false
+		_iframes = 0.3
+		modulate = Color.WHITE
+		return
+	die()
+
+func die() -> void:
+	dead = true
+	NavigationManager.spawn_position = ""
+	get_tree().change_scene_to_file.call_deferred("res://rooms/Origin.tscn")

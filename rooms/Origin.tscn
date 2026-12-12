@@ -6,8 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://b3kaxic23xwxc" path="res://entities/weapons/scenes/Uzi.tscn" id="4_enhbr"]
 [ext_resource type="PackedScene" uid="uid://pp3v6bwhhffo" path="res://entities/weapons/scenes/Katana.tscn" id="5_dpssb"]
 [ext_resource type="PackedScene" uid="uid://i03blpqc7gnc" path="res://entities/weapons/scenes/Wand.tscn" id="6_4lo4k"]
-[ext_resource type="PackedScene" uid="uid://crwh5cv3v1s88" path="res://entities/enemies/mushroom/scripts/Mushroom.tscn" id="7_dpssb"]
-[ext_resource type="PackedScene" uid="uid://vlby0l6vtjhf" path="res://entities/enemies/wizard/scene/wizard.tscn" id="8_4lo4k"]
+[ext_resource type="PackedScene" uid="uid://crwh5cv3v1s88" path="res://entities/enemies/mushroom/Mushroom.tscn" id="7_dpssb"]
+[ext_resource type="PackedScene" uid="uid://vlby0l6vtjhf" path="res://entities/enemies/wizard/wizard.tscn" id="8_4lo4k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gj1hn"]
 size = Vector2(0, 1000)

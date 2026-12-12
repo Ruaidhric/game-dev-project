@@ -1,14 +1,15 @@
 [gd_scene format=3 uid="uid://vlby0l6vtjhf"]
 
-[ext_resource type="Texture2D" uid="uid://dy3mlm23rbstc" path="res://entities/enemies/wizard/sprites/hat_enemy.png" id="1_ngj8n"]
-[ext_resource type="Script" uid="uid://dqlmkag6cvvit" path="res://entities/enemies/scripts/enemies.gd" id="1_tu6i3"]
+[ext_resource type="Script" uid="uid://crbnj8qo38kvw" path="res://entities/enemies/wizard/wizard.gd" id="1_ihkw5"]
+[ext_resource type="PackedScene" uid="uid://bcnlbgokfx7dy" path="res://entities/projectiles/scenes/Slash.tscn" id="2_2nql1"]
+[ext_resource type="Texture2D" uid="uid://dy3mlm23rbstc" path="res://entities/enemies/wizard/sprites/hat_enemy.png" id="2_5dwtr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tu6i3"]
-atlas = ExtResource("1_ngj8n")
+atlas = ExtResource("2_5dwtr")
 region = Rect2(0, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3uenw"]
-atlas = ExtResource("1_ngj8n")
+atlas = ExtResource("2_5dwtr")
 region = Rect2(48, 0, 48, 48)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_cewbp"]
@@ -31,7 +32,8 @@ radius = 19.0
 [node name="Wizard" type="CharacterBody2D" unique_id=394074613]
 collision_layer = 4
 collision_mask = 3
-script = ExtResource("1_tu6i3")
+script = ExtResource("1_ihkw5")
+slash_scene = ExtResource("2_2nql1")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=979792510]
 
