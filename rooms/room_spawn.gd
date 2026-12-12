@@ -38,6 +38,14 @@ func _ready() -> void:
 	
 	if room_index == 0:
 		$Clues/ClueArrow.visible = true
+		
+		# Rotate arrow to point in the correct direction (right by default)
+		if correct_direction == "bottom":
+			$Clues/ClueArrow.rotation_degrees = 90
+		elif correct_direction == "left":
+			$Clues/ClueArrow.rotation_degrees = 180
+		elif correct_direction == "top":
+			$Clues/ClueArrow.rotation_degrees = 270
 	elif room_index == 1:
 		$Clues/Bloodstains/ClueTopStain.visible = true
 	elif room_index == 2:
