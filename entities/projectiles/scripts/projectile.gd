@@ -22,7 +22,7 @@ func _physics_process(delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		return
-	if body is StaticBody2D or body is TileMapLayer:
-		queue_free()
-	if not pierce:
-		queue_free()
+	if body.has_method("hit"):
+		body.hit()
+		if not pierce:
+			queue_free()
