@@ -42,6 +42,9 @@ func get_next_room() -> String:
 func get_current_door() -> String:
 	return door_sequence[current_room_index]
 
+func get_current_room_index() -> int:
+	return current_room_index
+
 # Reorder the rooms and reset index back to origin
 func shuffle_rooms() -> void:
 	current_room_index = -1

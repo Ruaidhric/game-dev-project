@@ -98,20 +98,20 @@ shape = SubResource("RectangleShape2D_gj1hn")
 
 [node name="Bloodstains" type="Node2D" parent="Clues" unique_id=1004003239]
 
-[node name="ClueRightStain" type="Sprite2D" parent="Clues/Bloodstains" unique_id=1052096555]
-position = Vector2(361, 0)
+[node name="ClueTopStain" type="Sprite2D" parent="Clues/Bloodstains" unique_id=2132931340]
+position = Vector2(0, -361)
 texture = ExtResource("3_frgag")
 
-[node name="ClueBottomStain" type="Sprite2D" parent="Clues/Bloodstains" unique_id=2132931340]
-position = Vector2(0, -361)
+[node name="ClueBottomStain" type="Sprite2D" parent="Clues/Bloodstains" unique_id=398420474]
+position = Vector2(0, 361)
 texture = ExtResource("3_frgag")
 
 [node name="ClueLeftStain" type="Sprite2D" parent="Clues/Bloodstains" unique_id=1147607484]
 position = Vector2(-361, 0)
 texture = ExtResource("3_frgag")
 
-[node name="ClueTopStain" type="Sprite2D" parent="Clues/Bloodstains" unique_id=398420474]
-position = Vector2(0, 361)
+[node name="ClueRightStain" type="Sprite2D" parent="Clues/Bloodstains" unique_id=1052096555]
+position = Vector2(361, 0)
 texture = ExtResource("3_frgag")
 
 [node name="ClueNote" type="Sprite2D" parent="Clues" unique_id=1465986742]
@@ -124,6 +124,7 @@ texture = ExtResource("5_7j10v")
 offset_right = 69.0
 offset_bottom = 333.0
 theme_override_font_sizes/font_size = 120
-text = "2"
+text = "1
+"
 
 [node name="LittleDude" parent="." unique_id=1626594058 instance=ExtResource("2_mjias")]

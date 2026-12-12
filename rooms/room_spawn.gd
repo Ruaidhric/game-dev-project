@@ -15,9 +15,6 @@ func _ready() -> void:
 	# Determine the correct door
 	var correct_direction = NavigationManager.get_current_door()
 	
-	# Temporary, remove later - update label to show which direction is correct
-	# $direction_label.text = correct_direction
-	
 	# Update the correct door to have correct door marked as true
 	if correct_direction == "top":
 		$Doors/TopDoor.correct_door = true
@@ -27,3 +24,21 @@ func _ready() -> void:
 		$Doors/LeftDoor.correct_door = true
 	elif correct_direction == "right":
 		$Doors/RightDoor.correct_door = true
+	
+	# Initialise all clues as invisible
+	$Clues/ClueArrow.visible = false
+	$Clues/ClueNote.visible = false
+	$Clues/Bloodstains/ClueTopStain.visible = false
+	$Clues/Bloodstains/ClueBottomStain.visible = false
+	$Clues/Bloodstains/ClueLeftStain.visible = false
+	$Clues/Bloodstains/ClueRightStain.visible = false
+	
+	# Find the clue for the current room
+	var room_index = NavigationManager.get_current_room_index()
+	
+	if room_index == 0:
+		$Clues/ClueArrow.visible = true
+	elif room_index == 1:
+		$Clues/Bloodstains/ClueTopStain.visible = true
+	elif room_index == 2:
+		$Clues/ClueNote.visible = true
