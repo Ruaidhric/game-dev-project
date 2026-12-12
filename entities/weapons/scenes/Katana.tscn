@@ -26,4 +26,4 @@ position = Vector2(0, 0.25)
 shape = SubResource("RectangleShape2D_05cv7")
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=1705469255]
-position = Vector2(-21, 0)
+position = Vector2(21, 1)

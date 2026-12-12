@@ -3,9 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://cbyu1nummpwha" path="res://entities/projectiles/sprites/slash.png" id="1_il43m"]
 [ext_resource type="Script" uid="uid://dpegjg0hs40xx" path="res://entities/projectiles/scripts/projectile.gd" id="1_ylgxj"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_ylgxj"]
-radius = 5.0
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_nwxti"]
 atlas = ExtResource("1_il43m")
 region = Rect2(0, 0, 48, 48)
@@ -56,16 +53,17 @@ collision_mask = 5
 script = ExtResource("1_ylgxj")
 speed = 50.0
 lifetime = 0.4
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=657990290]
-shape = SubResource("CircleShape2D_ylgxj")
+pierce = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=150019184]
-position = Vector2(110.10336, -0.3186245)
-rotation = 2.3561945
+position = Vector2(83.00001, -17)
+rotation = 2.1031218
 scale = Vector2(1.6102033, 1.600816)
 sprite_frames = SubResource("SpriteFrames_1xwtd")
 autoplay = "default"
 frame = 4
 frame_progress = 1.0
 centered = false
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=915138583]
+polygon = PackedVector2Array(0, 0, 42, -42, 52, -30, 58, -16, 60, 0, 58, 16, 52, 30, 42, 42)
