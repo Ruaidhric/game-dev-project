@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://df1abthbjab8b"]
+
+[sub_resource type="GDScript" id="GDScript_5ydcv"]
+script/source = "class_name Bullet extends CharacterBody2D
+
+const speed: int = 1000
+
+func _physics_process(_delta: float) -> void:
+	move_and_slide()
+
+func start(start_pos: Vector2, direction: Vector2) -> void:
+	global_position = start_pos
+	rotation = direction.angle()
+	velocity = direction * speed
+"
+
+[node name="Bullet2" type="CharacterBody2D" unique_id=2113148395]
+collision_layer = 2
+collision_mask = 2
+script = SubResource("GDScript_5ydcv")

@@ -1,21 +1,12 @@
 [gd_scene format=3 uid="uid://d1ij4v2byoyp2"]
 
 [ext_resource type="Script" uid="uid://c66htyrd5krf2" path="res://rooms/origin_room_entry.gd" id="1_0c1j5"]
-[ext_resource type="PackedScene" uid="uid://bv5fpukdrmrda" path="res://player/Player.tscn" id="1_6l050"]
+[ext_resource type="PackedScene" uid="uid://bv5fpukdrmrda" path="res://entities/player/scenes/Player.tscn" id="1_6l050"]
 [ext_resource type="PackedScene" uid="uid://b353kkiby00kp" path="res://rooms/components/door.tscn" id="2_0c1j5"]
-
-[sub_resource type="GDScript" id="GDScript_1xwtd"]
-script/source = "extends CharacterBody2D
-
-const speed: int = 1000
-
-func _physics_process(_delta: float) -> void:
-	var direction := Input.get_vector(\"ui_left\", \"ui_right\", \"ui_up\", \"ui_down\")
-	velocity = direction * speed
-	
-	# Execute movement. Player will move when requested, barring collisions
-	move_and_slide()
-"
+[ext_resource type="PackedScene" uid="uid://b3kaxic23xwxc" path="res://entities/weapons/scenes/Ak.tscn" id="4_enhbr"]
+[ext_resource type="PackedScene" uid="uid://pp3v6bwhhffo" path="res://entities/weapons/scenes/Katana.tscn" id="5_dpssb"]
+[ext_resource type="PackedScene" uid="uid://i03blpqc7gnc" path="res://entities/weapons/scenes/Staff.tscn" id="6_4lo4k"]
+[ext_resource type="PackedScene" uid="uid://crwh5cv3v1s88" path="res://entities/enemies/mushroom/scripts/Mushroom.tscn" id="7_dpssb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gj1hn"]
 size = Vector2(0, 1000)
@@ -35,13 +26,6 @@ mouse_filter = 2
 color = Color(0.94665974, 0.00049439905, 0.9010193, 1)
 
 [node name="LittleDude" parent="." unique_id=1626594058 instance=ExtResource("1_6l050")]
-
-[node name="Bullets" type="CharacterBody2D" parent="." unique_id=926278970]
-script = SubResource("GDScript_1xwtd")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullets" unique_id=435735764]
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Bullets" unique_id=268582246]
 
 [node name="Walls" type="Node2D" parent="." unique_id=696574696]
 
@@ -89,3 +73,15 @@ theme_override_font_sizes/font_size = 120
 text = "0"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1500078747]
+
+[node name="Kalashnikov" parent="." unique_id=2138111138 instance=ExtResource("4_enhbr")]
+position = Vector2(-146, -115)
+
+[node name="Katana" parent="." unique_id=1951886455 instance=ExtResource("5_dpssb")]
+position = Vector2(-139, 146)
+
+[node name="Staff" parent="." unique_id=150141702 instance=ExtResource("6_4lo4k")]
+position = Vector2(110, -91)
+
+[node name="Mushroom" parent="." unique_id=30006365 instance=ExtResource("7_dpssb")]
+position = Vector2(258, -235)

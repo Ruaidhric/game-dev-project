@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://0hr2nihfvaen"]
+
+[ext_resource type="Texture2D" uid="uid://dylpq76urb4tc" path="res://entities/projectiles/sprites/rasengaan-Sheet.png" id="1_c20t6"]
+[ext_resource type="Script" uid="uid://dpegjg0hs40xx" path="res://entities/projectiles/scripts/projectile.gd" id="1_txvu6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_txvu6"]
+radius = 5.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j40gx"]
+atlas = ExtResource("1_c20t6")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_boyjm"]
+atlas = ExtResource("1_c20t6")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_42du2"]
+atlas = ExtResource("1_c20t6")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bxeto"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j40gx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_boyjm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_42du2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Rasengan" type="Area2D" unique_id=934244378]
+visibility_layer = 2
+collision_layer = 8
+collision_mask = 5
+script = ExtResource("1_txvu6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1375974716]
+shape = SubResource("CircleShape2D_txvu6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=44144440]
+rotation = 1.5707964
+sprite_frames = SubResource("SpriteFrames_bxeto")
+autoplay = "default"
+frame_progress = 0.638932
