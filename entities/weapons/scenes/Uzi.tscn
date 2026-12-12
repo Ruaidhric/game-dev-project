@@ -13,9 +13,10 @@ collision_mask = 3
 script = ExtResource("1_udktf")
 projectile_scene = ExtResource("2_w8h24")
 max_ammo = 32
-fire_cooldown = 0.01
+fire_cooldown = 0.05
 spread_degrees = 10.0
 automatic = true
+anim_name = "uzi"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1459412734]
 texture = ExtResource("3_w8h24")
@@ -26,3 +27,5 @@ position = Vector2(1.5, -0.125)
 shape = SubResource("RectangleShape2D_w78pg")
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=1153524468]
+position = Vector2(15, -7)
+gizmo_extents = 0.0

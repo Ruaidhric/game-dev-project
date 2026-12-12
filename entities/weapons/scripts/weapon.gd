@@ -11,6 +11,8 @@ class_name Weapon extends Area2D
 @export var friction: float = 1500.0
 @export var spin_speed: float = 20.0
 
+@export var anim_name: String = "" 
+
 var ammo: int
 var held := false
 var _cooldown := 0.0
@@ -62,6 +64,7 @@ func _on_body_exited(body: Node2D) -> void:
 		body.nearby_weapons.erase(self)
 
 func equip(hand: Node2D) -> void:
+	$Sprite2D.hide()
 	held = true
 	velocity = Vector2.ZERO
 	set_deferred("monitoring", false)  # stop detecting while in hand
@@ -70,6 +73,7 @@ func equip(hand: Node2D) -> void:
 	rotation = 0.0
 
 func throw(new_parent: Node, pos: Vector2, dir: Vector2) -> void:
+	$Sprite2D.show()
 	held = false
 	reparent(new_parent, false)
 	global_position = pos

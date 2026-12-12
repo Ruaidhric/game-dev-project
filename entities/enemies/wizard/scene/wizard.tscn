@@ -27,14 +27,15 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_pxh83"]
 radius = 19.0
 
-[node name="Wizard" type="Node2D" unique_id=1231917299]
+[node name="Wizard" type="CharacterBody2D" unique_id=394074613]
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=979792510]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Marker2D" unique_id=398410886]
 sprite_frames = SubResource("SpriteFrames_cewbp")
 animation = &"walk"
-frame_progress = 0.86342853
+autoplay = "walk"
+frame_progress = 0.7868053
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2127151519]
 position = Vector2(-0.5, -2)

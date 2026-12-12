@@ -14,6 +14,7 @@ script = ExtResource("1_1idry")
 projectile_scene = ExtResource("2_8b2a8")
 max_ammo = -1
 fire_cooldown = 0.75
+anim_name = "katana"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1728012917]
 position = Vector2(0, 3)
@@ -25,3 +26,4 @@ position = Vector2(0, 0.25)
 shape = SubResource("RectangleShape2D_05cv7")
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=1705469255]
+position = Vector2(-21, 0)

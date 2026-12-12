@@ -7,13 +7,14 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3bycy"]
 size = Vector2(76.5, 25)
 
-[node name="Staff" type="Area2D" unique_id=779954188]
+[node name="Wand" type="Area2D" unique_id=779954188]
 collision_layer = 16
 collision_mask = 3
 script = ExtResource("1_d5hgr")
 projectile_scene = ExtResource("2_hfcym")
 max_ammo = 12
 fire_cooldown = 0.5
+anim_name = "wand"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1927741989]
 rotation = 0.9546951
@@ -25,3 +26,4 @@ position = Vector2(-0.25, 0.5)
 shape = SubResource("RectangleShape2D_3bycy")
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=792447856]
+position = Vector2(28, 2)
