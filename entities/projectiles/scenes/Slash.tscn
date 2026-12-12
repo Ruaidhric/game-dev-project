@@ -54,14 +54,16 @@ visibility_layer = 2
 collision_layer = 8
 collision_mask = 5
 script = ExtResource("1_ylgxj")
+speed = 100.0
+lifetime = 0.15
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=657990290]
 shape = SubResource("CircleShape2D_ylgxj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=150019184]
-position = Vector2(69, -3.8146973e-06)
+position = Vector2(110.10336, -0.3186245)
 rotation = 2.3561945
-scale = Vector2(0.99999994, 0.99999994)
+scale = Vector2(1.6102033, 1.600816)
 sprite_frames = SubResource("SpriteFrames_1xwtd")
 autoplay = "default"
 frame = 4

@@ -1,3 +1,41 @@
 [gd_scene format=3 uid="uid://vlby0l6vtjhf"]
 
+[ext_resource type="Texture2D" uid="uid://dy3mlm23rbstc" path="res://entities/enemies/wizard/sprites/hat_enemy.png" id="1_ngj8n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tu6i3"]
+atlas = ExtResource("1_ngj8n")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3uenw"]
+atlas = ExtResource("1_ngj8n")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cewbp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tu6i3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3uenw")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 4.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pxh83"]
+radius = 19.0
+
 [node name="Wizard" type="Node2D" unique_id=1231917299]
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=979792510]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Marker2D" unique_id=398410886]
+sprite_frames = SubResource("SpriteFrames_cewbp")
+animation = &"walk"
+frame_progress = 0.86342853
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2127151519]
+position = Vector2(-0.5, -2)
+shape = SubResource("CircleShape2D_pxh83")
