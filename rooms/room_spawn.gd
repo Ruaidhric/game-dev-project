@@ -1,10 +1,10 @@
 extends Node2D
 
 const RIDDLES: Dictionary = {
-	"top": "Go up",
-	"bottom": "Go down",
-	"left": "Go left",
-	"right": "Go right"
+	"top": "The truth lies where needles point",
+	"bottom": "The truth lies in the fall",
+	"left": "The truth lies where daylight fades",
+	"right": "The truth lies in the dawn"
 }
 
 var riddle_opened: bool = false
