@@ -27,9 +27,15 @@ func _on_body_exited(body: Node2D) -> void:
 
 # Called once every frame (_delta is time passed between frames)
 func _process(_delta: float) -> void:
-	# If the riddle is open, press Space to close it
 	if riddle_open:
-		if Input.is_action_just_pressed("ui_accept"):
+		# Close the riddle on space, escape, or left click
+		var close_riddle_input = (
+			Input.is_action_just_pressed("ui_accept")
+			or Input.is_action_just_pressed("ui_cancel")
+			or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+		)
+		
+		if close_riddle_input:
 			room.get_node("RiddleUI").visible = false
 			riddle_open = false
 		return
