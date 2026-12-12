@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://bv5fpukdrmrda" path="res://entities/player/scenes/Player.tscn" id="2_mjias"]
 [ext_resource type="Texture2D" uid="uid://hgd4pdm4r5kw" path="res://sprites/bloodstain.png" id="3_frgag"]
 [ext_resource type="PackedScene" uid="uid://b353kkiby00kp" path="res://rooms/components/door.tscn" id="3_w5p22"]
-[ext_resource type="Texture2D" uid="uid://sv00qhgrpe0o" path="res://sprites/note.png" id="4_bl3ac"]
 [ext_resource type="Texture2D" uid="uid://c20avds47ld1w" path="res://sprites/arrow.png" id="5_7j10v"]
+[ext_resource type="PackedScene" uid="uid://bax7k83uchhdm" path="res://entities/clues/note/scenes/ClueNote.tscn" id="5_frgag"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_de03b"]
 size = Vector2(1000, 0)
@@ -114,17 +114,40 @@ texture = ExtResource("3_frgag")
 position = Vector2(361, 0)
 texture = ExtResource("3_frgag")
 
-[node name="ClueNote" type="Sprite2D" parent="Clues" unique_id=1465986742]
-texture = ExtResource("4_bl3ac")
-
 [node name="ClueArrow" type="Sprite2D" parent="Clues" unique_id=725001244]
 texture = ExtResource("5_7j10v")
+
+[node name="ClueNote" parent="Clues" unique_id=75088407 instance=ExtResource("5_frgag")]
 
 [node name="Label" type="Label" parent="Clues" unique_id=1111115537]
 offset_right = 69.0
 offset_bottom = 333.0
 theme_override_font_sizes/font_size = 120
-text = "1
+text = "2
 "
 
 [node name="LittleDude" parent="." unique_id=1626594058 instance=ExtResource("2_mjias")]
+
+[node name="RiddleUI" type="CanvasLayer" parent="." unique_id=1610836501]
+visible = false
+
+[node name="RiddlePanel" type="Panel" parent="RiddleUI" unique_id=472747721]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -150.0
+offset_right = 150.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RiddleLabel" type="Label" parent="RiddleUI/RiddlePanel" unique_id=1127293394]
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 300.0
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+vertical_alignment = 1

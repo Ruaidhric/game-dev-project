@@ -1,5 +1,14 @@
 extends Node2D
 
+const RIDDLES: Dictionary = {
+	"top": "Go up",
+	"bottom": "Go down",
+	"left": "Go left",
+	"right": "Go right"
+}
+
+var riddle_opened: bool = false
+
 # Executes once the room loads into the game
 func _ready() -> void:
 	# Determine the player's spawn position
@@ -47,6 +56,7 @@ func _ready() -> void:
 		elif correct_direction == "top":
 			$Clues/ClueArrow.rotation_degrees = 270
 	elif room_index == 1:
+		# Display the bloodstain next to the correct door
 		if correct_direction == "top":
 			$Clues/Bloodstains/ClueTopStain.visible = true
 		elif correct_direction == "bottom":
@@ -57,3 +67,7 @@ func _ready() -> void:
 			$Clues/Bloodstains/ClueRightStain.visible = true
 	elif room_index == 2:
 		$Clues/ClueNote.visible = true
+
+func get_riddle() -> String:
+	var direction = NavigationManager.get_current_door()
+	return RIDDLES.get(direction)

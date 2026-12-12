@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bcenjohgqevcy" path="res://entities/player/scripts/player_movement.gd" id="1_omsyn"]
 [ext_resource type="Script" uid="uid://bwsmptykqsd4w" path="res://entities/player/scripts/marker_2d.gd" id="2_h7nch"]
-[ext_resource type="Texture2D" uid="uid://cetectv12gbhf" path="res://entities/player/sprites/stand.png" id="3_vbetk"]
-[ext_resource type="Texture2D" uid="uid://dhimkj33m1vqe" path="res://entities/player/sprites/punch.png" id="4_wfu3g"]
-[ext_resource type="Texture2D" uid="uid://doqwovevdl0s2" path="res://entities/player/sprites/walk_sheet.png" id="5_jubgu"]
+[ext_resource type="Texture2D" uid="uid://bb72beowch7pf" path="res://entities/player/sprites/stand.png" id="3_vbetk"]
+[ext_resource type="Texture2D" uid="uid://cpjccvgvtk1m6" path="res://entities/player/sprites/punch.png" id="4_wfu3g"]
+[ext_resource type="Texture2D" uid="uid://y1ou0r0u6ohj" path="res://entities/player/sprites/walk_sheet.png" id="5_jubgu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gskgj"]
 atlas = ExtResource("3_vbetk")
