@@ -5,6 +5,7 @@ signal died
 @export var move_speed: float = 150.0
 @export var detect_range: float = 450.0
 @export var drop_scene: PackedScene
+@export var death_sound: AudioStream
 
 const ENEMY_PROJECTILE_LAYER := 1 << 5
 const ENEMY_PROJECTILE_MASK := 1 | 2
@@ -68,6 +69,7 @@ func hit() -> void:
 
 func die() -> void:
 	died.emit()
+	Sfx.play(death_sound, 0.0, 0.08)
 	_drop_weapon()
 	queue_free()
 	

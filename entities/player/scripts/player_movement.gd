@@ -14,6 +14,8 @@ var _iframes := 0.0
 
 const PUNCH := preload("res://entities/projectiles/scenes/Punch.tscn")
 
+@export var death_sound: AudioStream
+
 func _physics_process(_delta: float) -> void:
 	_iframes = max(_iframes - _delta, 0.0)
 	# Execute movement. Player will move when requested, barring collisions
@@ -94,6 +96,7 @@ func hit() -> void:
 
 func die() -> void:
 	dead = true
+	Sfx.play(death_sound, 0.0, 0.08)
 	NavigationManager.spawn_position = ""
 	NavigationManager.can_transition = true
 	get_tree().change_scene_to_file.call_deferred("res://ui/DeathScreen.tscn")

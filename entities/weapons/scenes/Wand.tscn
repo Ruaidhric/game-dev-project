@@ -2,7 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bfwviyfvgg7hi" path="res://entities/weapons/scripts/weapon.gd" id="1_d5hgr"]
 [ext_resource type="PackedScene" uid="uid://cfu2keu6nqbrf" path="res://entities/projectiles/scenes/Magic.tscn" id="2_kfl78"]
+[ext_resource type="AudioStream" uid="uid://ckumvdvmog7p4" path="res://entities/weapons/audio/wand.ogg" id="3_kaw2d"]
 [ext_resource type="Texture2D" uid="uid://dxj5jwqo3njqb" path="res://entities/weapons/sprites/wand.png" id="3_kfl78"]
+[ext_resource type="AudioStream" uid="uid://b00fqr04chpm0" path="res://entities/weapons/audio/wand_pickup.ogg" id="4_o4xbq"]
+[ext_resource type="AudioStream" uid="uid://cxjkx1a2x5yj6" path="res://entities/weapons/audio/throw.ogg" id="5_biwkb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3bycy"]
 size = Vector2(40, 12)
@@ -16,6 +19,9 @@ max_ammo = 16
 fire_cooldown = 0.5
 hold_offset = Vector2(20, 12)
 anim_name = "wand"
+fire_sound = ExtResource("3_kaw2d")
+pickup_sound = ExtResource("4_o4xbq")
+throw_sound = ExtResource("5_biwkb")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1927741989]
 rotation = 1.5707964
@@ -27,3 +33,5 @@ shape = SubResource("RectangleShape2D_3bycy")
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=792447856]
 position = Vector2(19, 1)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1067121721]
