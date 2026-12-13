@@ -46,7 +46,8 @@ func get_next_room() -> String:
 	
 	# Move to boss room if all other rooms have been cleared
 	if current_room_index >= ROOM_POOL.size():
-		return "res://rooms/BossRoom.tscn"
+		# No boss in the demo so goes to win screen instead of boss room
+		return "res://ui/WinScreen.tscn"
 	# Progress to the next room otherwise
 	else:
 		return room_sequence[current_room_index]
@@ -85,6 +86,13 @@ func shuffle_rooms() -> void:
 		door_sequence.append(DOORS[door_direction_index])
 
 func load_room(new_room_path: String) -> void:
+	# If the player has won the game, go to win screen instead of loading a room
+	if new_room_path == "res://ui/WinScreen.tscn":
+		spawn_position = ""
+		can_transition = true
+		get_tree().change_scene_to_file.call_deferred(new_room_path)
+		return
+	
 	# Reset the player's health between rooms
 	get_tree().get_first_node_in_group("player").shield = true
 	
