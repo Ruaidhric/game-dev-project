@@ -3,10 +3,6 @@
 [ext_resource type="Script" uid="uid://c66htyrd5krf2" path="res://rooms/origin_room_entry.gd" id="1_0c1j5"]
 [ext_resource type="PackedScene" uid="uid://b353kkiby00kp" path="res://rooms/components/door.tscn" id="2_0c1j5"]
 [ext_resource type="PackedScene" uid="uid://b3kaxic23xwxc" path="res://entities/weapons/scenes/Uzi.tscn" id="4_enhbr"]
-[ext_resource type="PackedScene" uid="uid://pp3v6bwhhffo" path="res://entities/weapons/scenes/Katana.tscn" id="5_dpssb"]
-[ext_resource type="PackedScene" uid="uid://i03blpqc7gnc" path="res://entities/weapons/scenes/Wand.tscn" id="6_4lo4k"]
-[ext_resource type="PackedScene" uid="uid://crwh5cv3v1s88" path="res://entities/enemies/mushroom/Mushroom.tscn" id="7_dpssb"]
-[ext_resource type="PackedScene" uid="uid://vlby0l6vtjhf" path="res://entities/enemies/wizard/wizard.tscn" id="8_4lo4k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gj1hn"]
 size = Vector2(0, 1000)
@@ -73,16 +69,4 @@ text = "0"
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1500078747]
 
 [node name="Kalashnikov" parent="." unique_id=2138111138 instance=ExtResource("4_enhbr")]
-position = Vector2(-146, -115)
-
-[node name="Katana" parent="." unique_id=1951886455 instance=ExtResource("5_dpssb")]
-position = Vector2(-139, 146)
-
-[node name="Staff" parent="." unique_id=150141702 instance=ExtResource("6_4lo4k")]
-position = Vector2(110, -91)
-
-[node name="Mushroom" parent="." unique_id=30006365 instance=ExtResource("7_dpssb")]
-position = Vector2(258, -235)
-
-[node name="Wizard" parent="." unique_id=1231917299 instance=ExtResource("8_4lo4k")]
-position = Vector2(-266, -262)
+position = Vector2(-1, 277)
