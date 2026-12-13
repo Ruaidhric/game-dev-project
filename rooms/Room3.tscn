@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c5pn84y8yi5a7"]
 
 [ext_resource type="Script" uid="uid://blyv7c6vp78x1" path="res://rooms/room_spawn.gd" id="1_tksjw"]
-[ext_resource type="Texture2D" uid="uid://dd6qhmpknvvr0" path="res://sprites/garage.png" id="2_tsfyk"]
+[ext_resource type="Texture2D" uid="uid://ba1he15e4jw3a" path="res://sprites/blood_room.png" id="2_tsfyk"]
 [ext_resource type="Texture2D" uid="uid://b8asv21hp8w2w" path="res://entities/clues/bloodstain/sprites/bloodstain.png" id="3_57p4l"]
 [ext_resource type="PackedScene" uid="uid://b353kkiby00kp" path="res://rooms/components/door.tscn" id="3_662vq"]
 [ext_resource type="PackedScene" uid="uid://vlby0l6vtjhf" path="res://entities/enemies/wizard/wizard.tscn" id="3_tsfyk"]
@@ -127,7 +127,7 @@ shape = SubResource("RectangleShape2D_gj1hn")
 position = Vector2(262, 165)
 
 [node name="Wizard2" parent="Enemies" unique_id=561505932 instance=ExtResource("3_tsfyk")]
-position = Vector2(-188, -12)
+position = Vector2(-261, -69)
 
 [node name="Clues" type="Node2D" parent="." unique_id=19329838]
 
