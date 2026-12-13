@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bcenjohgqevcy" path="res://entities/player/scripts/player_movement.gd" id="1_omsyn"]
 [ext_resource type="Script" uid="uid://bwsmptykqsd4w" path="res://entities/player/scripts/marker_2d.gd" id="2_h7nch"]
-[ext_resource type="Texture2D" uid="uid://cetectv12gbhf" path="res://entities/player/sprites/stand.png" id="3_vbetk"]
-[ext_resource type="Texture2D" uid="uid://dhimkj33m1vqe" path="res://entities/player/sprites/punch.png" id="4_wfu3g"]
-[ext_resource type="Texture2D" uid="uid://doqwovevdl0s2" path="res://entities/player/sprites/walk_sheet.png" id="5_jubgu"]
+[ext_resource type="Texture2D" uid="uid://bb72beowch7pf" path="res://entities/player/sprites/stand.png" id="3_vbetk"]
+[ext_resource type="Texture2D" uid="uid://cpjccvgvtk1m6" path="res://entities/player/sprites/punch.png" id="4_wfu3g"]
+[ext_resource type="Texture2D" uid="uid://y1ou0r0u6ohj" path="res://entities/player/sprites/walk_sheet.png" id="5_jubgu"]
 [ext_resource type="Texture2D" uid="uid://80lapmxjobmw" path="res://entities/player/sprites/stand+sword.png" id="5_mddgx"]
 [ext_resource type="Texture2D" uid="uid://ojljyq4f56rr" path="res://entities/player/sprites/stand+uzi.png" id="6_0l8et"]
 [ext_resource type="Texture2D" uid="uid://dswhqmu14u00s" path="res://entities/player/sprites/stand+wand.png" id="7_xahs4"]
@@ -203,3 +203,8 @@ position = Vector2(-1, 0)
 shape = SubResource("CircleShape2D_wnvi2")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=687145792]
+zoom = Vector2(1.5, 1.5)
+limit_left = -384
+limit_top = -288
+limit_right = 384
+limit_bottom = 288
