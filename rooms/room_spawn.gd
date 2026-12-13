@@ -7,19 +7,19 @@ const RIDDLES: Dictionary = {
 	"right": "The truth lies in the dawn"
 }
 
-var riddle_opened: bool = false
-
 # Executes once the room loads into the game
 func _ready() -> void:
+	var player = get_tree().current_scene.get_node("LittleDude")
+	
 	# Determine the player's spawn position
 	if NavigationManager.spawn_position == "top":
-		$LittleDude.global_position = $Spawnpoints/entry_top.global_position
+		player.global_position = $Spawnpoints/entry_top.global_position
 	elif NavigationManager.spawn_position == "bottom":
-		$LittleDude.global_position = $Spawnpoints/entry_bottom.global_position
+		player.global_position = $Spawnpoints/entry_bottom.global_position
 	elif NavigationManager.spawn_position == "left":
-		$LittleDude.global_position = $Spawnpoints/entry_left.global_position
+		player.global_position = $Spawnpoints/entry_left.global_position
 	elif NavigationManager.spawn_position == "right":
-		$LittleDude.global_position = $Spawnpoints/entry_right.global_position
+		player.global_position = $Spawnpoints/entry_right.global_position
 	
 	# Determine the correct door
 	var correct_direction = NavigationManager.get_current_door()

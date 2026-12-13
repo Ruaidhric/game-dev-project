@@ -15,6 +15,7 @@ const DOORS: Array[String] = [
 
 var room_sequence: Array[String]
 var current_room_index: int
+var can_transition: bool = true
 
 var door_sequence: Array[String]
 
@@ -67,3 +68,24 @@ func shuffle_rooms() -> void:
 		# Select a random direction from the DOORS constant
 		var door_direction_index = rng.randi_range(0, DOORS.size()-1)
 		door_sequence.append(DOORS[door_direction_index])
+
+func load_room(new_room_path: String) -> void:
+	can_transition = false
+	
+	var game = get_tree().current_scene
+	var current_room = game.get_node("CurrentRoom")
+	
+	# Remove all previous rooms still in Game
+	for child in current_room.get_children():
+		# Immediately detach the room from Game
+		current_room.remove_child(child)
+		# Delete the room from memory at the end of the frame
+		child.queue_free()
+	
+	# Load the new room into the game
+	var new_room = load(new_room_path).instantiate()
+	current_room.add_child(new_room)
+	
+	# Reenable door transitions after a one second timeout has completed
+	await get_tree().create_timer(0.1).timeout
+	can_transition = true

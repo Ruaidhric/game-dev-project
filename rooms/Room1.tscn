@@ -1,11 +1,10 @@
 [gd_scene format=3 uid="uid://bvq2qimfaix5o"]
 
 [ext_resource type="Script" uid="uid://blyv7c6vp78x1" path="res://rooms/room_spawn.gd" id="1_2xp7u"]
-[ext_resource type="PackedScene" uid="uid://bv5fpukdrmrda" path="res://entities/player/scenes/Player.tscn" id="1_avoit"]
 [ext_resource type="PackedScene" uid="uid://b353kkiby00kp" path="res://rooms/components/door.tscn" id="2_2xp7u"]
-[ext_resource type="Texture2D" uid="uid://c20avds47ld1w" path="res://entities/clues/arrow/sprites/arrow.png" id="4_n088d"]
+[ext_resource type="Texture2D" uid="uid://d0n4tuhaaxg3h" path="res://entities/clues/arrow/sprites/arrow.png" id="4_n088d"]
 [ext_resource type="PackedScene" uid="uid://bax7k83uchhdm" path="res://entities/clues/note/scenes/ClueNote.tscn" id="5_exji2"]
-[ext_resource type="Texture2D" uid="uid://hgd4pdm4r5kw" path="res://entities/clues/bloodstain/sprites/bloodstain.png" id="5_ivcip"]
+[ext_resource type="Texture2D" uid="uid://b8asv21hp8w2w" path="res://entities/clues/bloodstain/sprites/bloodstain.png" id="5_ivcip"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_de03b"]
 size = Vector2(1000, 0)
@@ -125,8 +124,6 @@ offset_bottom = 333.0
 theme_override_font_sizes/font_size = 120
 text = "1
 "
-
-[node name="LittleDude" parent="." unique_id=1626594058 instance=ExtResource("1_avoit")]
 
 [node name="RiddleUI" type="CanvasLayer" parent="." unique_id=1610836501]
 visible = false

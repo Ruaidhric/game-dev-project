@@ -14,6 +14,10 @@ func _ready() -> void:
 
 # Move the player character to the new room which the door leads to
 func _change_scene(body: Node2D) -> void:
+	# Temporary timeout on room transition to prevent multiple transitions
+	if not NavigationManager.can_transition:
+		return
+	
 	# If whatever touched the door is a player
 	if body is CharacterBody2D:
 		# Default the destination to the door's target room (likely origin)
@@ -28,4 +32,4 @@ func _change_scene(body: Node2D) -> void:
 			# Spawn in the new room at the corresponding new door
 			NavigationManager.spawn_position = enter_direction
 			# When the game is ready, move to the new room
-			get_tree().change_scene_to_file.call_deferred(destination)
+			NavigationManager.load_room.call_deferred(destination)
