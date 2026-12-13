@@ -103,6 +103,13 @@ position = Vector2(-500, -375)
 position = Vector2(500, 0)
 shape = SubResource("RectangleShape2D_de03b")
 
+[node name="BottomWall" type="StaticBody2D" parent="Walls" unique_id=1525973323]
+position = Vector2(-500, 375)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWall" unique_id=347251377]
+position = Vector2(500, 0)
+shape = SubResource("RectangleShape2D_de03b")
+
 [node name="LeftWall" type="StaticBody2D" parent="Walls" unique_id=21541015]
 position = Vector2(-375, 500)
 

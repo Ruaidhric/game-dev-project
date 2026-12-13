@@ -13,6 +13,9 @@ size = Vector2(1000, 0)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gj1hn"]
 size = Vector2(0, 1000)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57p4l"]
+size = Vector2(1000, 0)
+
 [node name="Main" type="Node2D" unique_id=747198585]
 script = ExtResource("1_tksjw")
 
@@ -102,6 +105,13 @@ position = Vector2(-500, -375)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/TopWall" unique_id=1914548247]
 position = Vector2(500, 0)
 shape = SubResource("RectangleShape2D_de03b")
+
+[node name="BottomWall" type="StaticBody2D" parent="Walls" unique_id=1609162191]
+position = Vector2(-500, 375)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWall" unique_id=1350216871]
+position = Vector2(500, 0)
+shape = SubResource("RectangleShape2D_57p4l")
 
 [node name="LeftWall" type="StaticBody2D" parent="Walls" unique_id=21541015]
 position = Vector2(-375, 500)
