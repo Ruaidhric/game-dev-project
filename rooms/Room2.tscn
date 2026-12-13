@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://buvcspvv3c2cm"]
 
 [ext_resource type="Script" uid="uid://blyv7c6vp78x1" path="res://rooms/room_spawn.gd" id="1_2dud8"]
-[ext_resource type="Texture2D" uid="uid://dd6qhmpknvvr0" path="res://sprites/garage.png" id="2_bl3ac"]
+[ext_resource type="Texture2D" uid="uid://bip8mw53qmee5" path="res://sprites/kitchen.png" id="2_7j10v"]
 [ext_resource type="PackedScene" uid="uid://crwh5cv3v1s88" path="res://entities/enemies/mushroom/Mushroom.tscn" id="3_bl3ac"]
 [ext_resource type="Texture2D" uid="uid://b8asv21hp8w2w" path="res://entities/clues/bloodstain/sprites/bloodstain.png" id="3_frgag"]
 [ext_resource type="PackedScene" uid="uid://b353kkiby00kp" path="res://rooms/components/door.tscn" id="3_w5p22"]
@@ -15,12 +15,24 @@ size = Vector2(1000, 0)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gj1hn"]
 size = Vector2(0, 1000)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7j10v"]
+size = Vector2(242.5, 47)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r3mka"]
+size = Vector2(43.5, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_shgnr"]
+size = Vector2(102, 104)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cefx7"]
+size = Vector2(18, 54)
+
 [node name="Main" type="Node2D" unique_id=747198585]
 script = ExtResource("1_2dud8")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=728732259]
 scale = Vector2(2, 2)
-texture = ExtResource("2_bl3ac")
+texture = ExtResource("2_7j10v")
 
 [node name="Spawnpoints" type="Node2D" parent="." unique_id=642483633]
 
@@ -122,10 +134,36 @@ position = Vector2(289, 500)
 position = Vector2(0, -500)
 shape = SubResource("RectangleShape2D_gj1hn")
 
+[node name="Hitboxes" type="Node2D" parent="." unique_id=1146218988]
+
+[node name="Stove1" type="StaticBody2D" parent="Hitboxes" unique_id=1429836997]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitboxes/Stove1" unique_id=1346629787]
+position = Vector2(166.75, -69.5)
+shape = SubResource("RectangleShape2D_7j10v")
+
+[node name="Stove2" type="StaticBody2D" parent="Hitboxes" unique_id=1787597160]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitboxes/Stove2" unique_id=1921349972]
+position = Vector2(265.75, -21)
+shape = SubResource("RectangleShape2D_r3mka")
+
+[node name="Table" type="StaticBody2D" parent="Hitboxes" unique_id=712270469]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitboxes/Table" unique_id=2104216910]
+position = Vector2(-209, 132)
+shape = SubResource("RectangleShape2D_shgnr")
+
+[node name="Chair" type="StaticBody2D" parent="Hitboxes" unique_id=507062811]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitboxes/Chair" unique_id=2010602907]
+position = Vector2(-149, 129)
+shape = SubResource("RectangleShape2D_cefx7")
+
 [node name="Enemies" type="Node2D" parent="." unique_id=2033951024]
 
 [node name="Mushroom" parent="Enemies" unique_id=731960824 instance=ExtResource("3_bl3ac")]
-position = Vector2(-168, -19)
+position = Vector2(-255, -80)
 
 [node name="Wizard" parent="Enemies" unique_id=394074613 instance=ExtResource("4_bl3ac")]
 position = Vector2(258, 164)
