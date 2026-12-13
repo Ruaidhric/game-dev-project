@@ -6,7 +6,7 @@ class_name Weapon extends Area2D
 @export var spread_degrees: float = 0.0 
 @export var automatic: bool = false
 
-@export var hold_offset := Vector2(20, 0)
+@export var hold_offset := Vector2(20, 10)
 @export var throw_speed: float = 900.0
 @export var friction: float = 1500.0
 @export var spin_speed: float = 20.0
