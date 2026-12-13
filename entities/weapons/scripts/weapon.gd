@@ -72,10 +72,10 @@ func equip(hand: Node2D) -> void:
 	position = hold_offset
 	rotation = 0.0
 
-func throw(new_parent: Node, pos: Vector2, dir: Vector2) -> void:
+func throw(pos: Vector2, dir: Vector2) -> void:
 	$Sprite2D.show()
 	held = false
-	reparent(new_parent, false)
+	reparent(get_tree().current_scene.get_node("CurrentRoom").get_child(0), false)
 	global_position = pos
 	rotation = 0.0
 	velocity = dir * throw_speed
