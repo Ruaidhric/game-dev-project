@@ -66,7 +66,7 @@ func throw_weapon() -> void:
 	var dir := global_position.direction_to(get_global_mouse_position())
 	var w := weapon
 	weapon = null
-	w.throw(get_tree().current_scene, global_position, dir)
+	w.throw(global_position, dir)
 	
 func play_move_anim() -> void:
 	var moving := velocity.length() > 0.0
@@ -94,8 +94,8 @@ func hit() -> void:
 
 func die() -> void:
 	dead = true
-	NavigationManager.spawn_position = ""
-	get_tree().change_scene_to_file.call_deferred("res://rooms/Origin.tscn")
+	NavigationManager.can_transition = true
+	get_tree().change_scene_to_file.call_deferred("res://ui/DeathScreen.tscn")
 	
 func punch() -> void:
 	var dir := Vector2.RIGHT.rotated(hand.global_rotation)

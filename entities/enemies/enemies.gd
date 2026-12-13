@@ -49,7 +49,7 @@ func spawn_projectile(scene: PackedScene, dir: Vector2, spawn_offset := 24.0) ->
 	var p: Projectile = scene.instantiate()
 	p.collision_layer = ENEMY_PROJECTILE_LAYER
 	p.collision_mask = ENEMY_PROJECTILE_MASK
-	get_tree().current_scene.add_child(p)
+	get_tree().current_scene.get_node("CurrentRoom").get_child(0).add_child(p)
 	p.start(global_position + dir * spawn_offset, dir)
 	return p
 

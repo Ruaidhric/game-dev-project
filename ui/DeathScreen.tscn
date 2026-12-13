@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://mcwqgym7fa2w"]
+
+[ext_resource type="Script" uid="uid://g1f53prwi2gd" path="res://ui/death_screen.gd" id="1_7omqd"]
+
+[node name="DeathScreen" type="Control" unique_id=110552099]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7omqd")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1798684729]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.033853028, 0.041705243, 0.047091447, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1657926984]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=196574910]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1175865382]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.71050495, 0, 0.08992899, 1)
+theme_override_font_sizes/font_size = 100
+text = "YOU DIED"
+horizontal_alignment = 1
