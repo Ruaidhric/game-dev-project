@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="You Do Not Remember This Room"
-run/main_scene="uid://bfl4612ggd0lu"
+run/main_scene="uid://cteboq0cajs57"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]

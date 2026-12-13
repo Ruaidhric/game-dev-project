@@ -24,9 +24,21 @@ var rng := RandomNumberGenerator.new()
 # Tracks the side of the screen to spawn on, if "" then spawn at centre
 var spawn_position: String = ""
 
-# On game boot randomise seed used to generate room sequence
-func _ready() -> void:
-	rng.seed = hash("placeholder seed")
+var current_seed: String = ""
+
+func set_seed(user_input: String) -> void:
+	# Clean the user input to find the seed to use
+	var cleaned_seed = user_input.strip_edges()
+	
+	# Choose a random seed if none is specified
+	if cleaned_seed == "":
+		rng.randomize()
+		# Use a random integer as the seed
+		current_seed = str(rng.randi())
+	else:
+		current_seed = cleaned_seed
+	
+	rng.seed = hash(current_seed)
 
 # Function for room progression upon entering the correct door
 func get_next_room() -> String:
