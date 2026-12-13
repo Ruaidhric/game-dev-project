@@ -82,6 +82,9 @@ func shuffle_rooms() -> void:
 		door_sequence.append(DOORS[door_direction_index])
 
 func load_room(new_room_path: String) -> void:
+	# Reset the player's health between rooms
+	get_tree().get_first_node_in_group("player").shield = true
+	
 	can_transition = false
 	
 	var game = get_tree().current_scene
