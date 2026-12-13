@@ -14,6 +14,21 @@ size = Vector2(1000, 0)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gj1hn"]
 size = Vector2(0, 1000)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exji2"]
+size = Vector2(107, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tk0rv"]
+size = Vector2(99, 78)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o8ynx"]
+size = Vector2(88, 66)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6515u"]
+size = Vector2(65.5, 88)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2ubdw"]
+size = Vector2(84.375, 60)
+
 [node name="Main" type="Node2D" unique_id=747198585]
 script = ExtResource("1_2xp7u")
 
@@ -121,13 +136,45 @@ position = Vector2(289, 500)
 position = Vector2(0, -500)
 shape = SubResource("RectangleShape2D_gj1hn")
 
+[node name="Hitboxes" type="Node2D" parent="." unique_id=814279419]
+
+[node name="Box1" type="StaticBody2D" parent="Hitboxes" unique_id=969995084]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitboxes/Box1" unique_id=1122428326]
+position = Vector2(-226.5, -64)
+shape = SubResource("RectangleShape2D_exji2")
+
+[node name="Box2" type="StaticBody2D" parent="Hitboxes" unique_id=851878805]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitboxes/Box2" unique_id=1717638613]
+position = Vector2(-114.5, -53)
+shape = SubResource("RectangleShape2D_tk0rv")
+
+[node name="Box3" type="StaticBody2D" parent="Hitboxes" unique_id=703407157]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitboxes/Box3" unique_id=16773459]
+position = Vector2(176, -57)
+shape = SubResource("RectangleShape2D_o8ynx")
+
+[node name="Box4" type="StaticBody2D" parent="Hitboxes" unique_id=859117412]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitboxes/Box4" unique_id=197080853]
+position = Vector2(252.75, -44)
+shape = SubResource("RectangleShape2D_6515u")
+
+[node name="Box5" type="StaticBody2D" parent="Hitboxes" unique_id=729900206]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitboxes/Box5" unique_id=641659145]
+position = Vector2(-242.1875, 154)
+shape = SubResource("RectangleShape2D_2ubdw")
+
 [node name="Enemies" type="Node2D" parent="." unique_id=2033951024]
 
 [node name="Mushroom" parent="Enemies" unique_id=30006365 instance=ExtResource("3_ivcip")]
 position = Vector2(251, 158)
 
 [node name="Mushroom2" parent="Enemies" unique_id=731960824 instance=ExtResource("3_ivcip")]
-position = Vector2(-168, -19)
+position = Vector2(-200, -10)
 
 [node name="Clues" type="Node2D" parent="." unique_id=19329838]
 

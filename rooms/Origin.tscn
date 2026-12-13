@@ -11,6 +11,15 @@ size = Vector2(1000, 0)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_enhbr"]
 size = Vector2(0, 1000)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gsqgg"]
+size = Vector2(142, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dpssb"]
+size = Vector2(132, 150)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gj1hn"]
+size = Vector2(55, 46)
+
 [node name="Main" type="Node2D" unique_id=747198585]
 script = ExtResource("1_0c1j5")
 
@@ -91,6 +100,26 @@ position = Vector2(289, 500)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RightWall" unique_id=888434490]
 position = Vector2(0, -500)
 shape = SubResource("RectangleShape2D_enhbr")
+
+[node name="Hitboxes" type="Node2D" parent="." unique_id=284325676]
+
+[node name="Couch" type="StaticBody2D" parent="Hitboxes" unique_id=547921797]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitboxes/Couch" unique_id=332818788]
+position = Vector2(-175, -10)
+shape = SubResource("RectangleShape2D_gsqgg")
+
+[node name="Bed" type="StaticBody2D" parent="Hitboxes" unique_id=1265554340]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitboxes/Bed" unique_id=866134180]
+position = Vector2(168, -19)
+shape = SubResource("RectangleShape2D_dpssb")
+
+[node name="Drawer" type="StaticBody2D" parent="Hitboxes" unique_id=803459533]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitboxes/Drawer" unique_id=634308347]
+position = Vector2(261.5, -71)
+shape = SubResource("RectangleShape2D_gj1hn")
 
 [node name="Kalashnikov" parent="." unique_id=2138111138 instance=ExtResource("4_enhbr")]
 position = Vector2(211, 152)
