@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bfl4612ggd0lu"]
+
+[ext_resource type="PackedScene" uid="uid://bv5fpukdrmrda" path="res://entities/player/scenes/Player.tscn" id="1_ekbdn"]
+[ext_resource type="Script" uid="uid://iqstjfdql1qx" path="res://rooms/game.gd" id="1_li2ob"]
+
+[node name="Game" type="Node2D" unique_id=463517818]
+script = ExtResource("1_li2ob")
+
+[node name="CurrentRoom" type="Node2D" parent="." unique_id=1056558457]
+
+[node name="LittleDude" parent="." unique_id=1626594058 instance=ExtResource("1_ekbdn")]
