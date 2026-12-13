@@ -16,6 +16,7 @@ max_ammo = 32
 fire_cooldown = 0.05
 spread_degrees = 10.0
 automatic = true
+hold_offset = Vector2(15, 8)
 anim_name = "uzi"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1459412734]

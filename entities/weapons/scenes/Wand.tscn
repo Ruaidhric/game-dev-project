@@ -12,8 +12,9 @@ collision_layer = 16
 collision_mask = 3
 script = ExtResource("1_d5hgr")
 projectile_scene = ExtResource("2_kfl78")
-max_ammo = 12
+max_ammo = 16
 fire_cooldown = 0.5
+hold_offset = Vector2(20, 12)
 anim_name = "wand"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1927741989]

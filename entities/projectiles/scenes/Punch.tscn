@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://3uoudp5pd8fa"]
+
+[ext_resource type="Script" uid="uid://dpegjg0hs40xx" path="res://entities/projectiles/scripts/projectile.gd" id="1_wa4mi"]
+[ext_resource type="Texture2D" uid="uid://beuqodb5c7m78" path="res://entities/projectiles/sprites/blast.png" id="2_5x7pw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1xwtd"]
+size = Vector2(36, 44)
+
+[node name="Punch" type="Area2D" unique_id=378487077]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1_wa4mi")
+speed = 100.0
+lifetime = 0.1
+pierce = true
+breaks_on_walls = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1254807365]
+position = Vector2(32, 0)
+shape = SubResource("RectangleShape2D_1xwtd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1450020529]
+position = Vector2(39, 0)
+rotation = 1.5707964
+texture = ExtResource("2_5x7pw")
