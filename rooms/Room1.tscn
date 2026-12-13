@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://blyv7c6vp78x1" path="res://rooms/room_spawn.gd" id="1_2xp7u"]
 [ext_resource type="PackedScene" uid="uid://b353kkiby00kp" path="res://rooms/components/door.tscn" id="2_2xp7u"]
+[ext_resource type="PackedScene" uid="uid://crwh5cv3v1s88" path="res://entities/enemies/mushroom/Mushroom.tscn" id="3_ivcip"]
 [ext_resource type="Texture2D" uid="uid://d0n4tuhaaxg3h" path="res://entities/clues/arrow/sprites/arrow.png" id="4_n088d"]
 [ext_resource type="PackedScene" uid="uid://bax7k83uchhdm" path="res://entities/clues/note/scenes/ClueNote.tscn" id="5_exji2"]
 [ext_resource type="Texture2D" uid="uid://b8asv21hp8w2w" path="res://entities/clues/bloodstain/sprites/bloodstain.png" id="5_ivcip"]
@@ -63,19 +64,42 @@ rotation = 1.5707964
 target_room = "uid://d1ij4v2byoyp2"
 enter_direction = "left"
 
+[node name="Barriers" type="Node2D" parent="." unique_id=1178645964]
+
+[node name="TopBarrier" type="StaticBody2D" parent="Barriers" unique_id=1319755742]
+position = Vector2(-500, -374)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Barriers/TopBarrier" unique_id=1619889126]
+position = Vector2(500, 0)
+shape = SubResource("RectangleShape2D_de03b")
+
+[node name="BottomBarrier" type="StaticBody2D" parent="Barriers" unique_id=1933139577]
+position = Vector2(-500, 374)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Barriers/BottomBarrier" unique_id=1282030833]
+position = Vector2(500, 0)
+shape = SubResource("RectangleShape2D_de03b")
+
+[node name="LeftBarrier" type="StaticBody2D" parent="Barriers" unique_id=891669268]
+position = Vector2(-374, 500)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Barriers/LeftBarrier" unique_id=1624158112]
+position = Vector2(0, -500)
+shape = SubResource("RectangleShape2D_gj1hn")
+
+[node name="RightBarrier" type="StaticBody2D" parent="Barriers" unique_id=1979113023]
+position = Vector2(375, 500)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Barriers/RightBarrier" unique_id=818468103]
+position = Vector2(-1, -500)
+shape = SubResource("RectangleShape2D_gj1hn")
+
 [node name="Walls" type="Node2D" parent="." unique_id=696574696]
 
 [node name="TopWall" type="StaticBody2D" parent="Walls" unique_id=376161577]
 position = Vector2(-500, -375)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/TopWall" unique_id=1914548247]
-position = Vector2(500, 0)
-shape = SubResource("RectangleShape2D_de03b")
-
-[node name="BottomWall" type="StaticBody2D" parent="Walls" unique_id=1933139577]
-position = Vector2(-500, 375)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWall" unique_id=1282030833]
 position = Vector2(500, 0)
 shape = SubResource("RectangleShape2D_de03b")
 
@@ -92,6 +116,14 @@ position = Vector2(375, 500)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RightWall" unique_id=1161073900]
 position = Vector2(0, -500)
 shape = SubResource("RectangleShape2D_gj1hn")
+
+[node name="Enemies" type="Node2D" parent="." unique_id=2033951024]
+
+[node name="Mushroom" parent="Enemies" unique_id=30006365 instance=ExtResource("3_ivcip")]
+position = Vector2(327, -311)
+
+[node name="Mushroom2" parent="Enemies" unique_id=731960824 instance=ExtResource("3_ivcip")]
+position = Vector2(-275, 303)
 
 [node name="Clues" type="Node2D" parent="." unique_id=19329838]
 

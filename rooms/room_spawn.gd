@@ -7,6 +7,8 @@ const RIDDLES: Dictionary = {
 	"right": "The truth lies in the dawn"
 }
 
+var remaining_enemies: int = 0
+
 # Executes once the room loads into the game
 func _ready() -> void:
 	var player = get_tree().current_scene.get_node("LittleDude")
@@ -35,14 +37,29 @@ func _ready() -> void:
 		$Doors/RightDoor.correct_door = true
 	
 	# Initialise all clues as invisible
+	_hide_all_clues()
+	
+	# Find all of the room's enemies and listen for their death
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		if is_ancestor_of(enemy):
+			remaining_enemies += 1
+			enemy.died.connect(_on_enemy_death)
+	
+	# If the room begins with no enemies, immediately reveal hint and open doors
+	if remaining_enemies == 0:
+		_clear_room()
+
+func _hide_all_clues() -> void:
 	$Clues/ClueArrow.visible = false
 	$Clues/ClueNote.visible = false
 	$Clues/Bloodstains/ClueTopStain.visible = false
 	$Clues/Bloodstains/ClueBottomStain.visible = false
 	$Clues/Bloodstains/ClueLeftStain.visible = false
 	$Clues/Bloodstains/ClueRightStain.visible = false
-	
-	# Find the clue for the current room
+
+func _reveal_clue() -> void:
+	var correct_direction = NavigationManager.get_current_door()
+	# Find the correct clue for the current room
 	var room_index = NavigationManager.get_current_room_index()
 	
 	if room_index == 0:
@@ -67,6 +84,20 @@ func _ready() -> void:
 			$Clues/Bloodstains/ClueRightStain.visible = true
 	elif room_index == 2:
 		$Clues/ClueNote.visible = true
+
+func _on_enemy_death() -> void:
+	remaining_enemies -= 1
+	
+	if remaining_enemies <= 0:
+		_clear_room()
+
+func _clear_room() -> void:
+	# Remove all barriers blocking off doors
+	if has_node("Barriers"):
+		$Barriers.queue_free()
+	
+	# Reveal the room's clue
+	_reveal_clue()
 
 func get_riddle() -> String:
 	var direction = NavigationManager.get_current_door()
