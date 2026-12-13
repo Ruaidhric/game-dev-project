@@ -12,6 +12,8 @@ var shield := true
 var dead := false
 var _iframes := 0.0
 
+const PUNCH := preload("res://entities/projectiles/scenes/Punch.tscn")
+
 func _physics_process(_delta: float) -> void:
 	_iframes = max(_iframes - _delta, 0.0)
 	# Execute movement. Player will move when requested, barring collisions
@@ -32,6 +34,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("melee") and not melee:
 		melee = true
 		anim.play("melee")
+		punch()
 	if event.is_action_pressed("pickup"):
 		pick_up()
 	if event.is_action_pressed("throw") and weapon:
@@ -93,3 +96,9 @@ func die() -> void:
 	dead = true
 	NavigationManager.spawn_position = ""
 	get_tree().change_scene_to_file.call_deferred("res://rooms/Origin.tscn")
+	
+func punch() -> void:
+	var dir := Vector2.RIGHT.rotated(hand.global_rotation)
+	var p: Projectile = PUNCH.instantiate()
+	get_tree().current_scene.add_child(p)
+	p.start(global_position, dir)
