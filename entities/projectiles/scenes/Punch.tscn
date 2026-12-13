@@ -16,10 +16,10 @@ pierce = true
 breaks_on_walls = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1254807365]
-position = Vector2(18, 0)
+position = Vector2(32, 0)
 shape = SubResource("RectangleShape2D_1xwtd")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1450020529]
-position = Vector2(25, 0)
+position = Vector2(39, 0)
 rotation = 1.5707964
 texture = ExtResource("2_5x7pw")

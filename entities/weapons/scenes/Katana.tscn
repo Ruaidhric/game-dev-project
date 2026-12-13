@@ -12,8 +12,8 @@ collision_layer = 16
 collision_mask = 3
 script = ExtResource("1_1idry")
 projectile_scene = ExtResource("2_8b2a8")
-max_ammo = -1
-fire_cooldown = 0.75
+max_ammo = 12
+fire_cooldown = 1.0
 anim_name = "katana"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1728012917]

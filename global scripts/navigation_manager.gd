@@ -55,6 +55,9 @@ func get_next_room() -> String:
 func get_current_door() -> String:
 	return door_sequence[current_room_index]
 
+func get_current_room() -> Node:
+	return get_tree().current_scene.get_node("CurrentRoom").get_child(0)
+
 func get_current_room_index() -> int:
 	return current_room_index
 

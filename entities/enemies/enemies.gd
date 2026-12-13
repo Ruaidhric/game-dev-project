@@ -4,6 +4,7 @@ signal died
 
 @export var move_speed: float = 150.0
 @export var detect_range: float = 450.0
+@export var drop_scene: PackedScene
 
 const ENEMY_PROJECTILE_LAYER := 1 << 5
 const ENEMY_PROJECTILE_MASK := 1 | 2
@@ -67,4 +68,14 @@ func hit() -> void:
 
 func die() -> void:
 	died.emit()
+	_drop_weapon()
 	queue_free()
+	
+func _drop_weapon() -> void:
+	if drop_scene == null:
+		return
+	var w := drop_scene.instantiate()
+	var room := NavigationManager.get_current_room()
+	w.position = room.to_local(global_position)
+	w.rotation = randf() * TAU
+	room.add_child.call_deferred(w)

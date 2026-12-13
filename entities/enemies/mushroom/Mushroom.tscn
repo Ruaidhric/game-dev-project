@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dm2gwt3ng0hm7" path="res://entities/enemies/mushroom/sprites/mushroom_enemy.png" id="1_0baed"]
 [ext_resource type="Script" uid="uid://nngmidn54qgs" path="res://entities/enemies/mushroom/mushroom.gd" id="1_cfovf"]
 [ext_resource type="PackedScene" uid="uid://0hr2nihfvaen" path="res://entities/projectiles/scenes/Rasengan.tscn" id="2_1qs7r"]
+[ext_resource type="PackedScene" uid="uid://i03blpqc7gnc" path="res://entities/weapons/scenes/Wand.tscn" id="3_mbdkl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wf2lt"]
 atlas = ExtResource("1_0baed")
@@ -62,6 +63,7 @@ collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_cfovf")
 projectile_scene = ExtResource("2_1qs7r")
+drop_scene = ExtResource("3_mbdkl")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1900628952]
 
