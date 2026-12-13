@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://mcwqgym7fa2w"]
 
-[ext_resource type="Script" uid="uid://g1f53prwi2gd" path="res://ui/death_screen.gd" id="1_7omqd"]
+[ext_resource type="Script" uid="uid://g1f53prwi2gd" path="res://ui/return_to_title.gd" id="1_7omqd"]
 
 [node name="DeathScreen" type="Control" unique_id=110552099]
 layout_mode = 3
