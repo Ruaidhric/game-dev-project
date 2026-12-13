@@ -10,6 +10,7 @@ class_name Weapon extends Area2D
 @export var throw_speed: float = 900.0
 @export var friction: float = 1500.0
 @export var spin_speed: float = 20.0
+@export var min_hit_speed: float = 150.0 
 
 @export var anim_name: String = "" 
 
@@ -46,7 +47,17 @@ func fire(direction: Vector2) -> void:
 func _physics_process(delta: float) -> void:
 	if velocity == Vector2.ZERO:
 		return
-	global_position += velocity * delta
+	var motion := velocity * delta
+
+	# Ray along this frame's movement, checking walls only (layer 1)
+	var query := PhysicsRayQueryParameters2D.create(global_position, global_position + motion, 1)
+	var hit := get_world_2d().direct_space_state.intersect_ray(query)
+	if hit:
+		global_position = hit.position + hit.normal * 12.0   # rest just in front of the wall
+		velocity = Vector2.ZERO
+		return
+
+	global_position += motion
 	rotation += spin_speed * delta * (velocity.length() / throw_speed)
 	velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
 
@@ -55,9 +66,9 @@ func _on_body_entered(body: Node2D) -> void:
 		if not held:
 			body.nearby_weapons.append(self)
 	elif body.is_in_group("enemies"):
+		if velocity.length() > min_hit_speed:
+			body.hit()
 		velocity = Vector2.ZERO
-	elif body is StaticBody2D or body is TileMapLayer:
-		velocity = Vector2.ZERO   # hit a wall: stop
 
 func _on_body_exited(body: Node2D) -> void:
 	if body.is_in_group("player"):
