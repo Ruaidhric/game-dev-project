@@ -2,7 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bfwviyfvgg7hi" path="res://entities/weapons/scripts/weapon.gd" id="1_udktf"]
 [ext_resource type="PackedScene" uid="uid://ebcg3fmwp41k" path="res://entities/projectiles/scenes/Bullet.tscn" id="2_w8h24"]
+[ext_resource type="AudioStream" uid="uid://ckwgrf61lga5t" path="res://entities/weapons/audio/uzi.ogg" id="3_42uti"]
 [ext_resource type="Texture2D" uid="uid://bsxb2mmgnot75" path="res://entities/weapons/sprites/uzi.png" id="3_w8h24"]
+[ext_resource type="AudioStream" uid="uid://cn7n6b1uw7cya" path="res://entities/weapons/audio/uzi_pickup.ogg" id="4_gyn8y"]
+[ext_resource type="AudioStream" uid="uid://cxjkx1a2x5yj6" path="res://entities/weapons/audio/throw.ogg" id="5_skicq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w78pg"]
 size = Vector2(29, 24.25)
@@ -18,6 +21,9 @@ spread_degrees = 10.0
 automatic = true
 hold_offset = Vector2(15, 8)
 anim_name = "uzi"
+fire_sound = ExtResource("3_42uti")
+pickup_sound = ExtResource("4_gyn8y")
+throw_sound = ExtResource("5_skicq")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1459412734]
 texture = ExtResource("3_w8h24")
@@ -30,3 +36,5 @@ shape = SubResource("RectangleShape2D_w78pg")
 [node name="Muzzle" type="Marker2D" parent="." unique_id=1153524468]
 position = Vector2(15, -7)
 gizmo_extents = 0.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1217122366]

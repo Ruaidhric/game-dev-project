@@ -7,6 +7,8 @@ var riddle_open: bool = false
 # The room the player is currently in
 var room: Node2D = null
 
+@export var paper_pickup: AudioStream
+
 func _ready() -> void:
 	# Connect built-in signals to the later helper functions
 	body_entered.connect(_on_body_entered)
@@ -48,4 +50,5 @@ func _process(_delta: float) -> void:
 	if player_in_range and Input.is_action_just_pressed("ui_accept"):
 		room.get_node("RiddleUI").visible = true
 		room.get_node("RiddleUI/RiddlePanel/RiddleLabel").text = room.get_riddle()
+		Sfx.play(paper_pickup, 0.0, 0.08)
 		riddle_open = true

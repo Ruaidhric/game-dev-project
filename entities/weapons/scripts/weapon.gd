@@ -14,6 +14,13 @@ class_name Weapon extends Area2D
 
 @export var anim_name: String = "" 
 
+@export_group("Sounds")
+@export var fire_sound: AudioStream
+@export var pickup_sound: AudioStream
+@export var throw_sound: AudioStream
+@export var fire_pitch_variation: float = 0.08
+
+
 var ammo: int
 var held := false
 var _cooldown := 0.0
@@ -22,10 +29,17 @@ var velocity := Vector2.ZERO
 
 @onready var muzzle: Marker2D = $Muzzle
 
+var _fire_player: AudioStreamPlayer2D
+var _pickup_player: AudioStreamPlayer2D
+var _throw_player: AudioStreamPlayer2D
+
 func _ready() -> void:
 	ammo = max_ammo
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+	_fire_player = _make_player(fire_sound, 4)
+	_pickup_player = _make_player(pickup_sound, 1)
+	_throw_player = _make_player(throw_sound, 1)
 
 func _process(delta: float) -> void:
 	_cooldown = max(_cooldown - delta, 0.0)
@@ -43,6 +57,7 @@ func fire(direction: Vector2) -> void:
 	var spread := deg_to_rad(randf_range(-spread_degrees, spread_degrees))
 	get_tree().current_scene.add_child(p)
 	p.start(muzzle.global_position, direction.rotated(spread))
+	_play(_fire_player, fire_pitch_variation)
 
 func _physics_process(delta: float) -> void:
 	if velocity == Vector2.ZERO:
@@ -78,10 +93,11 @@ func equip(hand: Node2D) -> void:
 	$Sprite2D.hide()
 	held = true
 	velocity = Vector2.ZERO
-	set_deferred("monitoring", false)  # stop detecting while in hand
+	set_deferred("monitoring", false)
 	reparent(hand, false)
 	position = hold_offset
 	rotation = 0.0
+	_play(_pickup_player)
 
 func throw(pos: Vector2, dir: Vector2) -> void:
 	$Sprite2D.show()
@@ -91,3 +107,17 @@ func throw(pos: Vector2, dir: Vector2) -> void:
 	rotation = 0.0
 	velocity = dir * throw_speed
 	set_deferred("monitoring", true)
+	_play(_throw_player)
+
+func _make_player(stream: AudioStream, polyphony: int) -> AudioStreamPlayer2D:
+	var p := AudioStreamPlayer2D.new()
+	p.stream = stream
+	p.max_polyphony = polyphony
+	add_child(p)
+	return p
+
+func _play(player: AudioStreamPlayer2D, pitch_variation := 0.0) -> void:
+	if player.stream == null:
+		return   # no sound assigned for this weapon: stay silent
+	player.pitch_scale = 1.0 + randf_range(-pitch_variation, pitch_variation)
+	player.play()

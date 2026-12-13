@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://bfwviyfvgg7hi" path="res://entities/weapons/scripts/weapon.gd" id="1_1idry"]
 [ext_resource type="Texture2D" uid="uid://dvadhs1arjtf0" path="res://entities/weapons/sprites/katana.png" id="1_fyfyv"]
 [ext_resource type="PackedScene" uid="uid://bcnlbgokfx7dy" path="res://entities/projectiles/scenes/Slash.tscn" id="2_8b2a8"]
+[ext_resource type="AudioStream" uid="uid://lyhnerchwomm" path="res://entities/weapons/audio/katana.ogg" id="3_yg6ya"]
+[ext_resource type="AudioStream" uid="uid://e6jvnwna7jtj" path="res://entities/weapons/audio/katana_pickup.ogg" id="4_j2hds"]
+[ext_resource type="AudioStream" uid="uid://cxjkx1a2x5yj6" path="res://entities/weapons/audio/throw.ogg" id="5_tqc5l"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_05cv7"]
 size = Vector2(44, 7.5)
@@ -15,6 +18,9 @@ projectile_scene = ExtResource("2_8b2a8")
 max_ammo = 12
 fire_cooldown = 1.0
 anim_name = "katana"
+fire_sound = ExtResource("3_yg6ya")
+pickup_sound = ExtResource("4_j2hds")
+throw_sound = ExtResource("5_tqc5l")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1728012917]
 position = Vector2(0, 3)
@@ -27,3 +33,5 @@ shape = SubResource("RectangleShape2D_05cv7")
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=1705469255]
 position = Vector2(9, 0)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=656070140]
