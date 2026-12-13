@@ -9,7 +9,7 @@ size = Vector2(29, 24.25)
 
 [node name="Uzi" type="Area2D" unique_id=2016373584]
 collision_layer = 16
-collision_mask = 3
+collision_mask = 7
 script = ExtResource("1_udktf")
 projectile_scene = ExtResource("2_w8h24")
 max_ammo = 32
