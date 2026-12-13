@@ -37,5 +37,9 @@ func _think(delta: float) -> void:
 			_timer -= delta
 			if _timer <= 0.0:
 				state = State.CHASE
-
 	move_and_slide()
+	
+func _update_visuals() -> void:
+	super()
+	if aggro:
+		$Marker2D.rotation = dir_to_player().angle()

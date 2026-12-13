@@ -54,8 +54,6 @@ func spawn_projectile(scene: PackedScene, dir: Vector2, spawn_offset := 24.0) ->
 	return p
 
 func _update_visuals() -> void:
-	if aggro:
-		$Marker2D.rotation = dir_to_player().angle()
 	var a := "walk" if velocity.length() > 0.0 else "idle"
 	if anim.sprite_frames.has_animation(a):
 		anim.play(a)
