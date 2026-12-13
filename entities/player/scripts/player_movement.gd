@@ -92,4 +92,5 @@ func hit() -> void:
 func die() -> void:
 	dead = true
 	NavigationManager.spawn_position = ""
-	get_tree().change_scene_to_file.call_deferred("res://rooms/Origin.tscn")
+	NavigationManager.can_transition = true
+	get_tree().change_scene_to_file.call_deferred("res://start screen/StartScreen.tscn")
