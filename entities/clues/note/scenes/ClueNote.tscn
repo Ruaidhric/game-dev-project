@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bax7k83uchhdm"]
 
-[ext_resource type="Script" uid="uid://ds31uyet55nt3" path="res://entities/clues/note/scripts/clue_note.gd" id="1_7emkk"]
-[ext_resource type="Texture2D" uid="uid://sv00qhgrpe0o" path="res://entities/clues/note/sprites/note.png" id="1_rmbbl"]
+[ext_resource type="Script" uid="uid://bhmtkc7qfadog" path="res://entities/clues/note/scripts/clue_note.gd" id="1_7emkk"]
+[ext_resource type="Texture2D" uid="uid://d1tiuk24s7py7" path="res://entities/clues/note/sprites/note.png" id="1_rmbbl"]
+[ext_resource type="AudioStream" uid="uid://dp23k1x5v7cvv" path="res://entities/clues/note/audio/paper.ogg" id="2_sesp1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gj1hn"]
 size = Vector2(24, 34)
@@ -9,9 +10,12 @@ size = Vector2(24, 34)
 [node name="ClueNote" type="Area2D" unique_id=75088407]
 collision_mask = 2
 script = ExtResource("1_7emkk")
+paper_pickup = ExtResource("2_sesp1")
 
 [node name="Hitbox" type="CollisionShape2D" parent="." unique_id=351302453]
 shape = SubResource("RectangleShape2D_gj1hn")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=757356731]
 texture = ExtResource("1_rmbbl")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2081150101]
