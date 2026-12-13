@@ -10,4 +10,11 @@ func _ready() -> void:
 	# If the player just started, spawn in centre of the room
 	# Otherwise the below executes, the player spawns by a door
 	if NavigationManager.spawn_position != "":
-		player.global_position = $entry_point.global_position
+		if NavigationManager.spawn_position == "top":
+			player.global_position = $Spawnpoints/entry_top.global_position
+		elif NavigationManager.spawn_position == "bottom":
+			player.global_position = $Spawnpoints/entry_bottom.global_position
+		elif NavigationManager.spawn_position == "left":
+			player.global_position = $Spawnpoints/entry_left.global_position
+		elif NavigationManager.spawn_position == "right":
+			player.global_position = $Spawnpoints/entry_right.global_position

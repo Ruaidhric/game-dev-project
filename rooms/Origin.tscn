@@ -2,71 +2,95 @@
 
 [ext_resource type="Script" uid="uid://c66htyrd5krf2" path="res://rooms/origin_room_entry.gd" id="1_0c1j5"]
 [ext_resource type="PackedScene" uid="uid://b353kkiby00kp" path="res://rooms/components/door.tscn" id="2_0c1j5"]
+[ext_resource type="Texture2D" uid="uid://c8vo4vtkw7cfo" path="res://sprites/bedroom.png" id="2_gsqgg"]
 [ext_resource type="PackedScene" uid="uid://b3kaxic23xwxc" path="res://entities/weapons/scenes/Uzi.tscn" id="4_enhbr"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_gj1hn"]
-size = Vector2(0, 1000)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_de03b"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_42moj"]
 size = Vector2(1000, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enhbr"]
+size = Vector2(0, 1000)
 
 [node name="Main" type="Node2D" unique_id=747198585]
 script = ExtResource("1_0c1j5")
 
-[node name="Floor" type="ColorRect" parent="." unique_id=2008325938]
-offset_left = -375.0
-offset_top = -375.0
-offset_right = 375.0
-offset_bottom = 375.0
-mouse_filter = 2
-color = Color(0.94665974, 0.00049439905, 0.9010193, 1)
+[node name="Background" type="Sprite2D" parent="." unique_id=1640860734]
+scale = Vector2(2, 2)
+texture = ExtResource("2_gsqgg")
 
-[node name="Walls" type="Node2D" parent="." unique_id=696574696]
+[node name="Spawnpoints" type="Node2D" parent="." unique_id=978853864]
 
-[node name="LeftWall" type="StaticBody2D" parent="Walls" unique_id=21541015]
-position = Vector2(-375, 500)
+[node name="entry_top" type="Marker2D" parent="Spawnpoints" unique_id=1397533106]
+position = Vector2(0, -84)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/LeftWall" unique_id=901355319]
-position = Vector2(0, -500)
-shape = SubResource("RectangleShape2D_gj1hn")
+[node name="entry_bottom" type="Marker2D" parent="Spawnpoints" unique_id=710996992]
+position = Vector2(0, 178)
 
-[node name="RightWall" type="StaticBody2D" parent="Walls" unique_id=1143562888]
-position = Vector2(375, 500)
+[node name="entry_left" type="Marker2D" parent="Spawnpoints" unique_id=1950151307]
+position = Vector2(-280, 50)
+rotation = 1.5707964
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RightWall" unique_id=1161073900]
-position = Vector2(0, -500)
-shape = SubResource("RectangleShape2D_gj1hn")
+[node name="entry_right" type="Marker2D" parent="Spawnpoints" unique_id=414002763]
+position = Vector2(278, 50)
+rotation = 1.5707964
 
-[node name="TopWall" type="StaticBody2D" parent="Walls" unique_id=376161577]
-position = Vector2(-500, -375)
+[node name="Doors" type="Node2D" parent="." unique_id=1040293661]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/TopWall" unique_id=1914548247]
-position = Vector2(500, 0)
-shape = SubResource("RectangleShape2D_de03b")
+[node name="TopDoor" parent="Doors" unique_id=794493914 instance=ExtResource("2_0c1j5")]
+position = Vector2(1, -744)
+target_room = "uid://d1ij4v2byoyp2"
+enter_direction = "bottom"
+correct_door = true
 
-[node name="BottomWall" type="StaticBody2D" parent="Walls" unique_id=1933139577]
-position = Vector2(-500, 375)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWall" unique_id=1282030833]
-position = Vector2(500, 0)
-shape = SubResource("RectangleShape2D_de03b")
-
-[node name="Door" parent="." unique_id=794493914 instance=ExtResource("2_0c1j5")]
-position = Vector2(0, -126)
-target_room = "uid://bvq2qimfaix5o"
+[node name="BottomDoor" parent="Doors" unique_id=1233888560 instance=ExtResource("2_0c1j5")]
+position = Vector2(19, -312)
+target_room = "uid://d1ij4v2byoyp2"
 enter_direction = "top"
 correct_door = true
 
-[node name="entry_point" type="Marker2D" parent="." unique_id=367169518]
-position = Vector2(0, 275)
+[node name="LeftDoor" parent="Doors" unique_id=1397061021 instance=ExtResource("2_0c1j5")]
+position = Vector2(210, 45)
+rotation = 1.5707964
+target_room = "uid://d1ij4v2byoyp2"
+enter_direction = "right"
+correct_door = true
 
-[node name="Label" type="Label" parent="." unique_id=1962454207]
-offset_right = 40.0
-offset_bottom = 23.0
-theme_override_font_sizes/font_size = 120
-text = "0"
+[node name="RightDoor" parent="Doors" unique_id=62299409 instance=ExtResource("2_0c1j5")]
+position = Vector2(938, 45)
+rotation = 1.5707964
+target_room = "uid://d1ij4v2byoyp2"
+enter_direction = "left"
+correct_door = true
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1500078747]
+[node name="Walls" type="Node2D" parent="." unique_id=1740518956]
+
+[node name="TopWall" type="StaticBody2D" parent="Walls" unique_id=126041835]
+position = Vector2(-500, -96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/TopWall" unique_id=933107744]
+position = Vector2(500, 0)
+shape = SubResource("RectangleShape2D_42moj")
+
+[node name="BottomWall" type="StaticBody2D" parent="Walls" unique_id=622782033]
+position = Vector2(-500, 189)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWall" unique_id=993609307]
+position = Vector2(500, 0)
+shape = SubResource("RectangleShape2D_42moj")
+
+[node name="LeftWall" type="StaticBody2D" parent="Walls" unique_id=1442984918]
+position = Vector2(-291, 500)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/LeftWall" unique_id=219100878]
+position = Vector2(0, -500)
+shape = SubResource("RectangleShape2D_enhbr")
+
+[node name="RightWall" type="StaticBody2D" parent="Walls" unique_id=1512573358]
+position = Vector2(289, 500)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RightWall" unique_id=888434490]
+position = Vector2(0, -500)
+shape = SubResource("RectangleShape2D_enhbr")
 
 [node name="Kalashnikov" parent="." unique_id=2138111138 instance=ExtResource("4_enhbr")]
-position = Vector2(-1, 277)
+position = Vector2(211, 152)
